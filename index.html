@@ -1,0 +1,2631 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DYA | Design Your Abaya - صممي عبايتك</title>
+
+    <!-- الخطوط العربية واللاتينية الفاخرة -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Playfair+Display:ital,wght@0,500;0,700;1,400&family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+
+    <!-- مكتبة Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- مكتبة الأيقونات FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- إعدادات الهوية البصرية في Tailwind -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cream: {
+                            50: '#FAF6F1',
+                            100: '#F2ECE2',
+                            200: '#E5DCCD',
+                            300: '#D4C5AE',
+                        },
+                        charcoal: {
+                            DEFAULT: '#181617',
+                            light: '#2A2628',
+                            muted: '#595254',
+                        },
+                        burgundy: {
+                            DEFAULT: '#5A1822',
+                            dark: '#410F17',
+                            light: '#7A2330',
+                        },
+                        gold: {
+                            DEFAULT: '#C5A059',
+                            light: '#DFC084',
+                            dark: '#9E7B38',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Tajawal', 'Cairo', 'sans-serif'],
+                        heading: ['Cairo', 'Tajawal', 'sans-serif'],
+                        english: ['Playfair Display', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #FAF6F1;
+            color: #181617;
+            font-family: 'Tajawal', sans-serif;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Cairo', 'Tajawal', sans-serif;
+        }
+
+        /* البطاقة البنكية ثلاثية الأبعاد قابلة للقلب */
+        .card-scene {
+            perspective: 1000px;
+        }
+        .card-flipper {
+            position: relative;
+            width: 100%;
+            height: 185px;
+            transition: transform 0.7s cubic-bezier(0.4, 0.2, 0.2, 1);
+            transform-style: preserve-3d;
+        }
+        .card-flipper.is-flipped {
+            transform: rotateY(180deg);
+        }
+        .card-face {
+            position: absolute;
+            inset: 0;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+            border-radius: 1rem;
+            background: linear-gradient(135deg, #181617 0%, #381218 55%, #5A1822 100%);
+            box-shadow: 0 15px 30px -10px rgba(90, 24, 34, 0.45);
+        }
+        .card-back {
+            transform: rotateY(180deg);
+        }
+
+        /* شريط تمرير مخصص */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F2ECE2;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #C5A059;
+            border-radius: 999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #5A1822;
+        }
+
+        #abaya-svg path, #abaya-svg g {
+            transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+            #printable-invoice, #printable-invoice * {
+                visibility: visible;
+            }
+            #printable-invoice {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+                background: white !important;
+            }
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-burgundy selection:text-cream-50">
+
+    <!-- شريط إعلاني علوي -->
+    <div class="bg-charcoal text-cream-50 text-xs sm:text-sm py-2 px-4 text-center flex flex-wrap items-center justify-center gap-2 border-b border-gold/30">
+        <span class="inline-flex items-center gap-1.5 text-gold font-bold">
+            <i class="fa-solid fa-sparkles"></i> عرض الافتتاح:
+        </span>
+        <span>خصم 10% على أول طلب عند استخدام الكود</span>
+        <button type="button" onclick="copyPromoCode('DYA10')" class="bg-burgundy hover:bg-burgundy-light text-white px-2.5 py-0.5 rounded-full font-bold tracking-wider transition cursor-pointer flex items-center gap-1" title="اضغطي لنسخ الكود">
+            <span>DYA10</span>
+            <i class="fa-regular fa-copy text-[10px]"></i>
+        </button>
+        <span class="hidden md:inline text-cream-200">| توصيل مجاني للطلبات فوق 500 ريال</span>
+    </div>
+
+    <!-- 1. الهيدر وشريط التنقل -->
+    <header class="sticky top-0 z-40 bg-cream-50/95 backdrop-blur-md border-b border-cream-200 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+
+                <!-- شعار DYA -->
+                <a href="#home" class="flex items-center gap-3 group">
+                    <div class="w-11 h-11 rounded-2xl bg-charcoal text-gold flex items-center justify-center font-english text-xl font-bold tracking-tighter shadow-md group-hover:bg-burgundy transition duration-300">
+                        DYA
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="font-english text-xl font-bold tracking-widest text-charcoal leading-none">DYA</span>
+                        <span class="text-[11px] text-charcoal-muted tracking-wider font-medium mt-0.5">Design Your Abaya</span>
+                    </div>
+                </a>
+
+                <!-- روابط التنقل -->
+                <nav class="hidden lg:flex items-center gap-7 text-sm font-bold text-charcoal">
+                    <a href="#studio" class="text-burgundy hover:text-burgundy-light transition flex items-center gap-1.5">
+                        <i class="fa-solid fa-wand-magic-sparkles text-xs"></i> صممي عبايتك
+                    </a>
+                    <a href="#ready-made" class="hover:text-burgundy transition">العبايات المقترحة</a>
+                    <a href="#order-journey" class="hover:text-burgundy transition">رحلة الطلب</a>
+                    <a href="#gift-packages" class="hover:text-burgundy transition">أهدي من تحبين</a>
+                </nav>
+
+                <!-- أزرار الحساب والسلة والقائمة -->
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <div id="account-dropdown-wrapper" class="relative">
+                        <button type="button" onclick="toggleAccountDropdown(event)" id="nav-account-btn" aria-expanded="false" aria-haspopup="true" class="relative px-3 py-2.5 rounded-xl bg-cream-100 hover:bg-cream-200 text-charcoal transition flex items-center gap-2 text-xs sm:text-sm font-bold border border-cream-300 cursor-pointer">
+                            <i class="fa-regular fa-user text-burgundy"></i>
+                            <span id="nav-user-name" class="hidden sm:inline">الحساب</span>
+                            <i class="fa-solid fa-chevron-down text-[10px] text-charcoal-muted transition-transform duration-200" id="account-dropdown-chevron"></i>
+                            <span id="nav-orders-dot" class="hidden w-2 h-2 rounded-full bg-burgundy"></span>
+                        </button>
+
+                        <!-- قائمة الزائرة غير المسجلة -->
+                        <div id="account-guest-dropdown" class="hidden absolute left-0 mt-2 w-48 rounded-2xl bg-white border border-cream-300 shadow-xl py-1.5 z-50 text-right">
+                            <button type="button" onclick="openAuthPortal('login')" class="w-full px-4 py-2.5 text-xs sm:text-sm font-bold text-charcoal hover:bg-cream-100 hover:text-burgundy flex items-center justify-between transition cursor-pointer">
+                                <span>تسجيل الدخول</span>
+                                <i class="fa-solid fa-arrow-right-to-bracket text-xs text-burgundy"></i>
+                            </button>
+                            <div class="my-1 border-t border-cream-200"></div>
+                            <button type="button" onclick="openAuthPortal('register')" class="w-full px-4 py-2.5 text-xs sm:text-sm font-bold text-charcoal hover:bg-cream-100 hover:text-burgundy flex items-center justify-between transition cursor-pointer">
+                                <span>إنشاء حساب</span>
+                                <i class="fa-solid fa-user-plus text-xs text-gold-dark"></i>
+                            </button>
+                        </div>
+
+                        <!-- قائمة العميلة المسجلة -->
+                        <div id="account-member-dropdown" class="hidden absolute left-0 mt-2 w-52 rounded-2xl bg-white border border-cream-300 shadow-xl py-1.5 z-50 text-right">
+                            <div class="px-4 py-2 border-b border-cream-200 bg-cream-50/70">
+                                <div id="dropdown-user-name" class="text-xs font-extrabold text-charcoal truncate"></div>
+                                <div id="dropdown-user-email" class="text-[10px] text-charcoal-muted truncate" dir="ltr"></div>
+                            </div>
+                            <button type="button" onclick="openAccountDashboard('profile')" class="w-full px-4 py-2.5 text-xs font-bold text-charcoal hover:bg-cream-100 hover:text-burgundy flex items-center justify-between transition cursor-pointer">
+                                <span>مقاساتي وملفي</span>
+                                <i class="fa-solid fa-ruler-combined text-xs text-burgundy"></i>
+                            </button>
+                            <button type="button" onclick="openAccountDashboard('orders')" class="w-full px-4 py-2.5 text-xs font-bold text-charcoal hover:bg-cream-100 hover:text-burgundy flex items-center justify-between transition cursor-pointer">
+                                <span>طلباتي السابقة</span>
+                                <i class="fa-solid fa-box-open text-xs text-gold-dark"></i>
+                            </button>
+                            <div class="my-1 border-t border-cream-200"></div>
+                            <button type="button" onclick="logoutUser()" class="w-full px-4 py-2.5 text-xs font-bold text-burgundy hover:bg-burgundy/5 flex items-center justify-between transition cursor-pointer">
+                                <span>تسجيل خروج</span>
+                                <i class="fa-solid fa-arrow-right-from-bracket text-xs"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- زر السلة -->
+                    <button type="button" onclick="toggleCart(true)" class="relative p-2.5 rounded-xl bg-charcoal hover:bg-charcoal-light text-cream-50 transition flex items-center gap-2 shadow-sm cursor-pointer">
+                        <i class="fa-solid fa-bag-shopping text-gold"></i>
+                        <span class="hidden md:inline text-sm font-bold">السلة</span>
+                        <span id="cart-badge" class="absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full bg-burgundy text-white text-[11px] font-bold flex items-center justify-center shadow">
+                            0
+                        </span>
+                    </button>
+
+                    <!-- زر قائمة الجوال -->
+                    <button type="button" onclick="toggleMobileMenu()" class="lg:hidden p-2.5 rounded-xl bg-cream-100 text-charcoal cursor-pointer">
+                        <i class="fa-solid fa-bars text-lg"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- القائمة المنسدلة للجوال -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-cream-50 border-t border-cream-200 px-4 py-4 space-y-2 shadow-lg">
+            <a href="#studio" onclick="toggleMobileMenu()" class="block py-2 px-3 rounded-xl bg-burgundy/10 text-burgundy font-bold">صممي عبايتك</a>
+            <a href="#ready-made" onclick="toggleMobileMenu()" class="block py-2 px-3 rounded-xl hover:bg-cream-100 font-bold">العبايات المقترحة</a>
+            <a href="#order-journey" onclick="toggleMobileMenu()" class="block py-2 px-3 rounded-xl hover:bg-cream-100 font-bold">رحلة الطلب</a>
+            <a href="#gift-packages" onclick="toggleMobileMenu()" class="block py-2 px-3 rounded-xl hover:bg-cream-100 font-bold">أهدي من تحبين</a>
+            <div class="pt-2 border-t border-cream-200 flex gap-2">
+                <button type="button" onclick="toggleMobileMenu(); openAuthPortal('login')" class="flex-1 text-center py-2 px-3 rounded-xl bg-cream-100 font-bold text-xs text-charcoal">تسجيل الدخول</button>
+                <button type="button" onclick="toggleMobileMenu(); openAuthPortal('register')" class="flex-1 text-center py-2 px-3 rounded-xl bg-burgundy font-bold text-xs text-white">إنشاء حساب</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- 2. قسم الهيرو الرئيسي -->
+    <section id="home" class="relative overflow-hidden pt-10 pb-16 lg:pt-16 lg:pb-24">
+        <div class="absolute top-0 left-0 w-96 h-96 bg-gold/15 rounded-full blur-3xl -translate-x-1/2 -translate-y-1/2 pointer-events-none"></div>
+        <div class="absolute bottom-0 right-0 w-96 h-96 bg-burgundy/10 rounded-full blur-3xl translate-x-1/3 translate-y-1/3 pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+
+                <div class="lg:col-span-7 space-y-6 text-center lg:text-right">
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-cream-100 border border-gold/40 text-burgundy text-xs sm:text-sm font-bold">
+                        <span class="w-2 h-2 rounded-full bg-burgundy animate-pulse"></span>
+                        <span>من فكرتكِ إلى عبايتكِ — تجربة التخصيص التفاعلي السعودية</span>
+                    </div>
+
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-charcoal leading-tight">
+                        أناقتكِ تبدأ من لمستكِ..
+                        <span class="block text-burgundy mt-2">صممي عبايتكِ وخلي أسلوبكِ هو التميز</span>
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-charcoal-muted max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                        متجر <strong class="text-charcoal">DYA (Design Your Abaya)</strong> يجمع بين تشكيلة العبايات المقترحة الجاهزة وتجربة استوديو التصميم التفاعلي لتختاري القماش، اللون، القصة، التطريز، والمقاس الدقيق بأعلى معايير الخياطة السعودية.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                        <a href="#studio" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-burgundy hover:bg-burgundy-dark text-white font-bold text-base shadow-lg shadow-burgundy/25 transition transform hover:-translate-y-0.5 flex items-center justify-center gap-2.5">
+                            <i class="fa-solid fa-wand-magic-sparkles text-gold"></i>
+                            <span>ابدئي تصميم عبايتك الآن</span>
+                        </a>
+                        <a href="#ready-made" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-cream-100 hover:bg-cream-200 text-charcoal border border-cream-300 font-bold text-base transition flex items-center justify-center gap-2">
+                            <span>تصفحي العبايات المقترحة</span>
+                            <i class="fa-solid fa-arrow-left text-sm"></i>
+                        </a>
+                    </div>
+
+                    <div class="grid grid-cols-3 gap-4 pt-6 border-t border-cream-200 max-w-xl mx-auto lg:mx-0">
+                        <div>
+                            <div class="text-xl sm:text-2xl font-extrabold text-charcoal">تفصيل خاص</div>
+                            <div class="text-xs text-charcoal-muted">مقاسات دقيقة بالإنش</div>
+                        </div>
+                        <div>
+                            <div class="text-xl sm:text-2xl font-extrabold text-burgundy">12 ساعة</div>
+                            <div class="text-xs text-charcoal-muted">مرونة تعديل الطلب</div>
+                        </div>
+                        <div>
+                            <div class="text-xl sm:text-2xl font-extrabold text-charcoal">تغليف فاخر</div>
+                            <div class="text-xs text-charcoal-muted">طباعة الاسم بالداخل</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- بطاقة العرض البصري الفوتوغرافية لعباية DYA -->
+                <div class="lg:col-span-5">
+                    <div class="relative bg-cream-100 rounded-3xl p-5 sm:p-6 border border-gold/40 shadow-xl">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-xs font-bold tracking-widest uppercase text-charcoal-muted font-english">DYA HAUTE COUTURE</span>
+                            <span class="px-3 py-1 rounded-full bg-charcoal text-gold text-xs font-bold">مجموعة 2026</span>
+                        </div>
+
+                        <div class="relative rounded-2xl overflow-hidden aspect-[4/5] bg-charcoal shadow-inner">
+                            <svg viewBox="0 0 400 500" class="w-full h-full object-cover select-none" role="img" aria-label="عباية DYA الفاخرة">
+                                <defs>
+                                    <linearGradient id="hero-bg-grad" x1="0" y1="0" x2="0" y2="1">
+                                        <stop offset="0%" stop-color="#F5EFE6"/>
+                                        <stop offset="55%" stop-color="#E6D8C5"/>
+                                        <stop offset="100%" stop-color="#CBB69B"/>
+                                    </linearGradient>
+                                    <linearGradient id="hero-abaya-fabric" x1="0" y1="0" x2="1" y2="0.3">
+                                        <stop offset="0%" stop-color="#342E30"/>
+                                        <stop offset="45%" stop-color="#181617"/>
+                                        <stop offset="100%" stop-color="#0B0A0A"/>
+                                    </linearGradient>
+                                    <pattern id="hero-weave" width="8" height="8" patternUnits="userSpaceOnUse">
+                                        <path d="M 8 0 L 0 0 0 8" fill="none" stroke="rgba(255,255,255,0.04)" stroke-width="0.8"/>
+                                    </pattern>
+                                </defs>
+
+                                <rect width="400" height="500" fill="url(#hero-bg-grad)"/>
+                                <path d="M75 500 L75 155 A125 125 0 0 1 325 155 L325 500 Z" fill="rgba(255,255,255,0.38)"/>
+                                <line x1="200" y1="0" x2="200" y2="500" stroke="rgba(197,160,89,0.16)" stroke-width="1.5"/>
+                                <ellipse cx="200" cy="466" rx="115" ry="12" fill="rgba(24,22,23,0.18)"/>
+
+                                <!-- طرحة سوداء منسدلة -->
+                                <path d="M170 68 C130 85, 112 165, 122 275 L146 270 C138 175, 152 102, 182 80 Z" fill="#0E0D0D" opacity="0.92"/>
+                                <path d="M230 68 C270 85, 288 165, 278 275 L254 270 C262 175, 248 102, 218 80 Z" fill="#0E0D0D" opacity="0.92"/>
+
+                                <!-- جسم العباية الكلوش المحتشرة -->
+                                <path d="M162 74 L238 74 L274 114 L328 462 L72 462 L126 114 Z" fill="url(#hero-abaya-fabric)"/>
+                                <path d="M162 74 L238 74 L274 114 L328 462 L72 462 L126 114 Z" fill="url(#hero-weave)"/>
+
+                                <!-- الأكمام الواسعة المنسدلة -->
+                                <path d="M130 112 L64 305 L102 316 L142 180 Z" fill="url(#hero-abaya-fabric)"/>
+                                <path d="M270 112 L336 305 L298 316 L258 180 Z" fill="url(#hero-abaya-fabric)"/>
+
+                                <!-- خط الوسط والتطريز العنابي والذهبي -->
+                                <path d="M176 74 L200 128 L224 74 Z" fill="#0D0C0C"/>
+                                <line x1="200" y1="128" x2="200" y2="462" stroke="#C5A059" stroke-opacity="0.45" stroke-width="1.5"/>
+
+                                <path d="M148 145 Q132 300 112 458" stroke="#7A2330" stroke-width="3.5" stroke-dasharray="7 5" fill="none"/>
+                                <path d="M252 145 Q268 300 288 458" stroke="#7A2330" stroke-width="3.5" stroke-dasharray="7 5" fill="none"/>
+                                <path d="M71 288 L104 298" stroke="#7A2330" stroke-width="6" stroke-linecap="round"/>
+                                <path d="M329 288 L296 298" stroke="#7A2330" stroke-width="6" stroke-linecap="round"/>
+                                <circle cx="80" cy="291" r="2.5" fill="#C5A059"/>
+                                <circle cx="93" cy="295" r="2.5" fill="#C5A059"/>
+                                <circle cx="320" cy="291" r="2.5" fill="#C5A059"/>
+                                <circle cx="307" cy="295" r="2.5" fill="#C5A059"/>
+                            </svg>
+                            <div class="absolute inset-0 bg-gradient-to-t from-charcoal/85 via-transparent to-transparent pointer-events-none"></div>
+
+                            <div class="absolute bottom-4 right-4 left-4 bg-charcoal/90 backdrop-blur-md text-cream-50 p-4 rounded-2xl border border-gold/40 flex items-center justify-between">
+                                <div>
+                                    <span class="font-english font-bold text-gold tracking-wider text-xs block">DYA SIGNATURE</span>
+                                    <span class="text-sm font-bold">كريب ملكي بتطريز عنابي خاص</span>
+                                </div>
+                                <a href="#studio" class="px-3.5 py-2 rounded-xl bg-burgundy hover:bg-burgundy-light text-white text-xs font-bold transition">
+                                    صممي مثلها
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. استوديو "صممي عبايتك" التفاعلي -->
+    <section id="studio" class="py-16 bg-cream-100/70 border-y border-cream-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <span class="text-xs font-bold tracking-widest uppercase text-burgundy bg-burgundy/10 px-3.5 py-1 rounded-full">CUSTOMIZATION STUDIO</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-charcoal mt-3">استوديو "صممي عبايتك" التفاعلي</h2>
+                <p class="text-charcoal-muted mt-2 text-sm sm:text-base">
+                    اختاري كل التفاصيل على ذوقكِ وشاهدي التغيير مباشرة على الرسم التفاعلي قبل اعتماد الطلب (الأسعار من 400 إلى 470+ ريال شاملة التفصيل الخاص).
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+                <!-- العمود الأيمن: المعاينة الحية للعباية -->
+                <div class="lg:col-span-5 lg:sticky lg:top-24 bg-cream-50 rounded-3xl p-6 sm:p-8 border border-cream-200 shadow-lg">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="text-xs font-bold text-charcoal-muted flex items-center gap-1.5">
+                            <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-ping"></span>
+                            معاينة حية للتصميم
+                        </span>
+                        <button type="button" onclick="resetStudio()" class="text-xs text-burgundy hover:underline font-bold cursor-pointer">
+                            <i class="fa-solid fa-rotate-right ml-1"></i> إعادة ضبط
+                        </button>
+                    </div>
+
+                    <div class="relative bg-gradient-to-b from-cream-100 to-cream-200/60 rounded-2xl p-6 flex flex-col items-center justify-center border border-cream-200 min-h-[370px]">
+                        <svg id="abaya-svg" viewBox="0 0 300 360" class="w-64 sm:w-72 h-80 drop-shadow-xl">
+                            <ellipse cx="150" cy="342" rx="75" ry="8" fill="rgba(24,22,23,0.12)"/>
+
+                            <!-- الطرحة المطابقة -->
+                            <g id="svg-scarf" class="opacity-0">
+                                <path d="M128 48 C100 55, 85 110, 92 185 L108 182 C102 115, 114 70, 135 60 Z" fill="#181617" opacity="0.88"/>
+                                <path d="M172 48 C200 55, 215 110, 208 185 L192 182 C198 115, 186 70, 165 60 Z" fill="#181617" opacity="0.88"/>
+                            </g>
+
+                            <!-- جسم العباية -->
+                            <path id="svg-body" d="M122 52 L178 52 L205 82 L195 335 L105 335 L95 82 Z" fill="#181617"/>
+
+                            <!-- خط الياقة والفتحة الأمامية -->
+                            <path id="svg-collar" d="M134 52 L150 92 L166 52 Z" fill="#2A2628"/>
+                            <line id="svg-center-seam" x1="150" y1="92" x2="150" y2="335" stroke="rgba(255,255,255,0.14)" stroke-width="1.5"/>
+
+                            <!-- الأكمام -->
+                            <g id="svg-sleeves">
+                                <path id="svg-sleeve-left" d="M98 80 L55 225 L78 232 L106 130 Z" fill="#181617"/>
+                                <path id="svg-sleeve-right" d="M202 80 L245 225 L222 232 L194 130 Z" fill="#181617"/>
+                            </g>
+
+                            <!-- التطريز والإضافات -->
+                            <g id="svg-embroidery"></g>
+                        </svg>
+
+                        <div class="mt-4 w-full bg-cream-50/95 backdrop-blur rounded-xl p-3 border border-cream-200 text-xs grid grid-cols-2 gap-2">
+                            <div><span class="text-charcoal-muted">اللون:</span> <strong id="preview-color">أسود ملكي</strong></div>
+                            <div><span class="text-charcoal-muted">القصة:</span> <strong id="preview-cut">مستقيمة</strong></div>
+                            <div><span class="text-charcoal-muted">الأكمام:</span> <strong id="preview-sleeve">سادة</strong></div>
+                            <div><span class="text-charcoal-muted">التطريز:</span> <strong id="preview-emb">بدون تطريز</strong></div>
+                        </div>
+                    </div>
+
+                    <div class="mt-6 pt-5 border-t border-cream-200 flex items-center justify-between gap-4">
+                        <div>
+                            <span class="text-xs text-charcoal-muted block">السعر الإجمالي للتفصيل</span>
+                            <div class="flex items-baseline gap-1">
+                                <span id="studio-price" class="text-3xl font-extrabold text-burgundy">400</span>
+                                <span class="text-sm font-bold text-charcoal">ريال</span>
+                            </div>
+                        </div>
+                        <button type="button" onclick="addCustomAbayaToCart()" class="flex-1 py-3.5 px-6 rounded-2xl bg-charcoal hover:bg-burgundy text-white font-bold text-sm sm:text-base shadow-lg transition flex items-center justify-center gap-2 cursor-pointer">
+                            <i class="fa-solid fa-bag-shopping text-gold"></i>
+                            <span>أضيفي التصميم للسلة</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- العمود الأيسر: خيارات التصميم -->
+                <div class="lg:col-span-7 space-y-6">
+
+                    <!-- 1. اللون -->
+                    <div class="bg-cream-50 rounded-3xl p-6 border border-cream-200 shadow-sm">
+                        <h3 class="font-bold text-lg text-charcoal mb-3 flex items-center gap-2">
+                            <span class="w-7 h-7 rounded-full bg-burgundy text-white text-xs flex items-center justify-center">1</span>
+                            اختاري لون العباية
+                        </h3>
+                        <div class="flex flex-wrap gap-3" id="color-options">
+                            <button type="button" onclick="selectColor('أسود ملكي', '#181617', this)" class="color-btn ring-2 ring-offset-2 ring-burgundy flex items-center gap-2.5 px-4 py-2.5 rounded-2xl bg-white border border-cream-200 transition cursor-pointer">
+                                <span class="w-6 h-6 rounded-full bg-[#181617] border border-gray-300"></span>
+                                <span class="text-sm font-bold">أسود ملكي</span>
+                            </button>
+                            <button type="button" onclick="selectColor('عنابي', '#5A1822', this)" class="color-btn flex items-center gap-2.5 px-4 py-2.5 rounded-2xl bg-white border border-cream-200 hover:border-gold transition cursor-pointer">
+                                <span class="w-6 h-6 rounded-full bg-[#5A1822] border border-gray-300"></span>
+                                <span class="text-sm font-bold">عنابي</span>
+                            </button>
+                            <button type="button" onclick="selectColor('كحلي', '#1B263B', this)" class="color-btn flex items-center gap-2.5 px-4 py-2.5 rounded-2xl bg-white border border-cream-200 hover:border-gold transition cursor-pointer">
+                                <span class="w-6 h-6 rounded-full bg-[#1B263B] border border-gray-300"></span>
+                                <span class="text-sm font-bold">كحلي</span>
+                            </button>
+                            <button type="button" onclick="selectColor('بني موكا', '#4A352C', this)" class="color-btn flex items-center gap-2.5 px-4 py-2.5 rounded-2xl bg-white border border-cream-200 hover:border-gold transition cursor-pointer">
+                                <span class="w-6 h-6 rounded-full bg-[#4A352C] border border-gray-300"></span>
+                                <span class="text-sm font-bold">بني موكا</span>
+                            </button>
+                            <button type="button" onclick="selectColor('بيج رملي', '#C8B6A2', this)" class="color-btn flex items-center gap-2.5 px-4 py-2.5 rounded-2xl bg-white border border-cream-200 hover:border-gold transition cursor-pointer">
+                                <span class="w-6 h-6 rounded-full bg-[#C8B6A2] border border-gray-300"></span>
+                                <span class="text-sm font-bold">بيج رملي</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 2 و 3. القصة والأكمام -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        <div class="bg-cream-50 rounded-3xl p-6 border border-cream-200 shadow-sm">
+                            <h3 class="font-bold text-base text-charcoal mb-3 flex items-center gap-2">
+                                <span class="w-6 h-6 rounded-full bg-burgundy text-white text-xs flex items-center justify-center">2</span>
+                                قصة العباية
+                            </h3>
+                            <div class="grid grid-cols-2 gap-2.5" id="cut-options">
+                                <button type="button" onclick="selectCut('مستقيمة', 0, this)" class="cut-btn border-2 border-burgundy bg-burgundy/5 p-3 rounded-xl text-sm font-bold text-center cursor-pointer">مستقيمة</button>
+                                <button type="button" onclick="selectCut('نص كلوش', 15, this)" class="cut-btn border border-cream-300 bg-white p-3 rounded-xl text-sm font-bold text-center cursor-pointer">نص كلوش (+15)</button>
+                                <button type="button" onclick="selectCut('كلوش', 25, this)" class="cut-btn border border-cream-300 bg-white p-3 rounded-xl text-sm font-bold text-center cursor-pointer">كلوش (+25)</button>
+                                <button type="button" onclick="selectCut('بشت', 20, this)" class="cut-btn border border-cream-300 bg-white p-3 rounded-xl text-sm font-bold text-center cursor-pointer">بشت (+20)</button>
+                            </div>
+                        </div>
+
+                        <div class="bg-cream-50 rounded-3xl p-6 border border-cream-200 shadow-sm">
+                            <h3 class="font-bold text-base text-charcoal mb-3 flex items-center gap-2">
+                                <span class="w-6 h-6 rounded-full bg-burgundy text-white text-xs flex items-center justify-center">3</span>
+                                تصميم الأكمام
+                            </h3>
+                            <div class="grid grid-cols-2 gap-2.5" id="sleeve-options">
+                                <button type="button" onclick="selectSleeve('سادة', 0, 'plain', this)" class="sleeve-btn border-2 border-burgundy bg-burgundy/5 p-3 rounded-xl text-sm font-bold text-center cursor-pointer">سادة</button>
+                                <button type="button" onclick="selectSleeve('مطرزة', 20, 'embroidered', this)" class="sleeve-btn border border-cream-300 bg-white p-3 rounded-xl text-sm font-bold text-center cursor-pointer">مطرزة (+20)</button>
+                                <button type="button" onclick="selectSleeve('كسرات', 15, 'pleated', this)" class="sleeve-btn border border-cream-300 bg-white p-3 rounded-xl text-sm font-bold text-center cursor-pointer">كسرات (+15)</button>
+                                <button type="button" onclick="selectSleeve('أزرار', 15, 'cuff-buttons', this)" class="sleeve-btn border border-cream-300 bg-white p-3 rounded-xl text-sm font-bold text-center cursor-pointer">أزرار (+15)</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 4. التطريز والطرحة -->
+                    <div class="bg-cream-50 rounded-3xl p-6 border border-cream-200 shadow-sm space-y-4">
+                        <h3 class="font-bold text-lg text-charcoal flex items-center gap-2">
+                            <span class="w-7 h-7 rounded-full bg-burgundy text-white text-xs flex items-center justify-center">4</span>
+                            التطريز والإضافات الخاصة
+                        </h3>
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3" id="embroidery-options">
+                            <button type="button" onclick="selectEmbroidery('بدون تطريز', 0, 'none', this)" class="emb-btn border-2 border-burgundy bg-burgundy/5 p-3 rounded-2xl text-right transition cursor-pointer">
+                                <div class="font-bold text-xs sm:text-sm">بدون</div>
+                                <div class="text-[11px] text-burgundy font-bold mt-1">مشمول</div>
+                            </button>
+                            <button type="button" onclick="selectEmbroidery('تطريز عنابي', 30, 'burgundy-floral', this)" class="emb-btn border border-cream-300 bg-white p-3 rounded-2xl text-right transition cursor-pointer">
+                                <div class="font-bold text-xs sm:text-sm">تطريز عنابي</div>
+                                <div class="text-[11px] text-gold-dark font-bold mt-1">+30 ريال</div>
+                            </button>
+                            <button type="button" onclick="selectEmbroidery('تطريز ذهبي', 35, 'gold-floral', this)" class="emb-btn border border-cream-300 bg-white p-3 rounded-2xl text-right transition cursor-pointer">
+                                <div class="font-bold text-xs sm:text-sm">تطريز ذهبي</div>
+                                <div class="text-[11px] text-gold-dark font-bold mt-1">+35 ريال</div>
+                            </button>
+                            <button type="button" onclick="selectEmbroidery('شك خرز', 45, 'beads', this)" class="emb-btn border border-cream-300 bg-white p-3 rounded-2xl text-right transition cursor-pointer">
+                                <div class="font-bold text-xs sm:text-sm">شك خرز</div>
+                                <div class="text-[11px] text-gold-dark font-bold mt-1">+45 ريال</div>
+                            </button>
+                        </div>
+
+                        <label class="flex items-center justify-between p-3.5 rounded-2xl bg-cream-100 border border-cream-200 cursor-pointer hover:border-gold transition">
+                            <div class="flex items-center gap-3">
+                                <input type="checkbox" id="matching-scarf-checkbox" onchange="toggleMatchingScarf(this.checked)" class="w-5 h-5 accent-burgundy rounded">
+                                <div>
+                                    <span class="font-bold text-sm text-charcoal block">إضافة طرحة مطابقة بنفس القماش واللون</span>
+                                    <span class="text-xs text-charcoal-muted">توفير وقت البحث عن طرحة متناسقة</span>
+                                </div>
+                            </div>
+                            <span class="font-bold text-sm text-burgundy">+40 ريال</span>
+                        </label>
+                    </div>
+
+                    <!-- 5. المقاسات الدقيقة -->
+                    <div class="bg-cream-50 rounded-3xl p-6 border border-cream-200 shadow-sm space-y-4">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <h3 class="font-bold text-lg text-charcoal flex items-center gap-2">
+                                <span class="w-7 h-7 rounded-full bg-burgundy text-white text-xs flex items-center justify-center">5</span>
+                                المقاسات الدقيقة (بالإنش)
+                            </h3>
+                            <div class="flex items-center gap-2">
+                                <button type="button" onclick="loadSavedMeasurements()" class="text-xs bg-gold/20 hover:bg-gold/30 text-charcoal font-bold px-3 py-1.5 rounded-xl transition cursor-pointer">
+                                    <i class="fa-solid fa-download ml-1"></i> استرجاع مقاساتي
+                                </button>
+                                <button type="button" onclick="saveCurrentMeasurements()" class="text-xs bg-charcoal hover:bg-burgundy text-white font-bold px-3 py-1.5 rounded-xl transition cursor-pointer">
+                                    <i class="fa-regular fa-bookmark ml-1"></i> حفظ بحسابي
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-3 gap-3">
+                            <div>
+                                <label class="block text-xs font-bold text-charcoal-muted mb-1">الطول (إنش)</label>
+                                <input type="number" id="custom-length" value="54" min="48" max="64" class="w-full p-3 rounded-xl bg-white border border-cream-300 text-center font-bold text-charcoal focus:outline-none focus:border-burgundy">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-charcoal-muted mb-1">العرض (إنش)</label>
+                                <input type="number" id="custom-width" value="22" min="18" max="32" class="w-full p-3 rounded-xl bg-white border border-cream-300 text-center font-bold text-charcoal focus:outline-none focus:border-burgundy">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-charcoal-muted mb-1">طول الكم (إنش)</label>
+                                <input type="number" id="custom-sleeve-len" value="27" min="22" max="32" class="w-full p-3 rounded-xl bg-white border border-cream-300 text-center font-bold text-charcoal focus:outline-none focus:border-burgundy">
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. العبايات المقترحة (القصات الجاهزة) -->
+    <section id="ready-made" class="py-16 bg-cream-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
+                <div>
+                    <span class="text-xs font-bold tracking-widest uppercase text-burgundy bg-burgundy/10 px-3.5 py-1 rounded-full">READY TO WEAR COLLECTION</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-charcoal mt-3">العبايات المقترحة (القصات الجاهزة)</h2>
+                    <p class="text-charcoal-muted mt-1 text-sm sm:text-base">تشكيلة مختارة بعناية من أفخم الأقمشة والقصات الجاهزة للشحن الفوري (250 - 290 ريال سعودي).</p>
+                </div>
+                <div class="text-xs font-bold text-charcoal bg-cream-100 px-4 py-2.5 rounded-xl border border-gold/40 flex items-center gap-2">
+                    <i class="fa-solid fa-bolt text-burgundy"></i> شحن فوري خلال 24 ساعة لجميع المدن
+                </div>
+            </div>
+
+            <div id="ready-products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- تُحقن البطاقات الأربع تلقائياً -->
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. قسم رحلة الطلب ومرونة تعديل الخطأ -->
+    <section id="order-journey" class="py-16 bg-cream-100/70 border-y border-cream-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+            <div class="text-center max-w-3xl mx-auto">
+                <span class="text-xs font-bold tracking-widest uppercase text-burgundy bg-burgundy/10 px-3.5 py-1 rounded-full">ORDER JOURNEY & PEACE OF MIND</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-charcoal mt-3">رحلة الطلب ومرونة تعديل الخطأ</h2>
+                <p class="text-charcoal-muted mt-2 text-sm sm:text-base">
+                    نرافق عبايتكِ في 5 مراحل دقيقة من لحظة اعتماد التصميم حتى التسليم، مع ضمان مرونة التعديل في حال طلبتِ مقاساً أو تفصيلاً بالخطأ.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+                <div class="bg-cream-50 rounded-3xl p-5 border border-cream-200 shadow-sm">
+                    <div class="w-10 h-10 rounded-2xl bg-burgundy text-white flex items-center justify-center text-sm font-extrabold mb-3">01</div>
+                    <h3 class="font-extrabold text-base text-charcoal">اعتماد التصميم</h3>
+                    <p class="text-xs text-charcoal-muted mt-1.5 leading-relaxed">مراجعة تفاصيل القماش، اللون، والتطريز وتثبيت المقاس في ملفكِ.</p>
+                </div>
+                <div class="bg-cream-50 rounded-3xl p-5 border border-cream-200 shadow-sm">
+                    <div class="w-10 h-10 rounded-2xl bg-burgundy text-white flex items-center justify-center text-sm font-extrabold mb-3">02</div>
+                    <h3 class="font-extrabold text-base text-charcoal">القص والخياطة</h3>
+                    <p class="text-xs text-charcoal-muted mt-1.5 leading-relaxed">قص القماش وخياطته بدقة متناهية وفق القصة المختارة في مشغلنا.</p>
+                </div>
+                <div class="bg-cream-50 rounded-3xl p-5 border border-cream-200 shadow-sm">
+                    <div class="w-10 h-10 rounded-2xl bg-burgundy text-white flex items-center justify-center text-sm font-extrabold mb-3">03</div>
+                    <h3 class="font-extrabold text-base text-charcoal">التطريز اليدوي</h3>
+                    <p class="text-xs text-charcoal-muted mt-1.5 leading-relaxed">تنفيذ التطريز العنابي أو الذهبي وشك الخرز وإعداد الطرحة المطابقة.</p>
+                </div>
+                <div class="bg-cream-50 rounded-3xl p-5 border border-cream-200 shadow-sm">
+                    <div class="w-10 h-10 rounded-2xl bg-burgundy text-white flex items-center justify-center text-sm font-extrabold mb-3">04</div>
+                    <h3 class="font-extrabold text-base text-charcoal">فحص الجودة والتغليف</h3>
+                    <p class="text-xs text-charcoal-muted mt-1.5 leading-relaxed">مطابقة القياسات النهائية وكيّ وتعطير العباية داخل صندوق DYA الفاخر.</p>
+                </div>
+                <div class="bg-cream-50 rounded-3xl p-5 border border-cream-200 shadow-sm">
+                    <div class="w-10 h-10 rounded-2xl bg-burgundy text-white flex items-center justify-center text-sm font-extrabold mb-3">05</div>
+                    <h3 class="font-extrabold text-base text-charcoal">التسليم والتوصيل</h3>
+                    <p class="text-xs text-charcoal-muted mt-1.5 leading-relaxed">شحن سريع لباب منزلكِ أو استلام مجاني مباشر من فرع المتجر.</p>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-3xl p-6 sm:p-8 border-2 border-gold/50 shadow-lg grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                <div class="lg:col-span-7 space-y-3">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs font-extrabold">
+                        <i class="fa-solid fa-shield-heart"></i> ضمان راحة البال من DYA
+                    </div>
+                    <h3 class="text-2xl font-extrabold text-charcoal">مرونة تعديل الطلب الخاطئ خلال 12 ساعة مجاناً</h3>
+                    <p class="text-sm text-charcoal-muted leading-relaxed">
+                        أخطأتِ في اختيار الطول أو نوع الأكمام بعد إتمام الدفع؟ لا داعي للقلق! نتيح لكِ <strong class="text-charcoal">نافذة مراجعة وتعديل مجانية لمدة 12 ساعة</strong> قبل انتقال طلبكِ إلى مرحلة القص في المشغل، لضمان وصول عبايتكِ كما تتمنين تماماً.
+                    </p>
+                </div>
+
+                <div class="lg:col-span-5 bg-cream-50 rounded-2xl p-5 border border-cream-200 space-y-3">
+                    <div class="flex items-center justify-between border-b border-cream-200 pb-2">
+                        <span class="text-xs font-extrabold text-burgundy">مثال توضيحي لتعديل طلب خاطئ</span>
+                        <span class="text-[11px] bg-emerald-100 text-emerald-800 px-2.5 py-0.5 rounded-full font-bold">تم التعديل بنجاح ✓</span>
+                    </div>
+                    <div class="text-xs space-y-1.5 text-charcoal-muted">
+                        <p><strong class="text-charcoal">الطلب الأصلي (#DYA-4108):</strong> عباية كلوش كريب أسود — الطول المختار بالخطأ <span class="line-through text-burgundy font-bold">52 إنش</span>.</p>
+                        <p><strong class="text-charcoal">إجراء العميلة:</strong> طلبت تعديل الطول خلال أول ساعتين من الشراء عبر خدمة العملاء / حسابها.</p>
+                        <p class="text-emerald-800 font-bold bg-emerald-50 p-2 rounded-xl border border-emerald-200">
+                            <i class="fa-solid fa-check-circle ml-1"></i> تم تحديث الطول إلى <strong>56 إنش</strong> مجاناً قبل بدء القص واعتماده للتنفيذ.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. قسم "أهدي من تحبين" -->
+    <section id="gift-packages" class="py-16 bg-charcoal text-cream-50 relative overflow-hidden">
+        <div class="absolute inset-0 opacity-10 pointer-events-none" style="background-image: radial-gradient(#C5A059 1px, transparent 1px); background-size: 24px 24px;"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                <div class="lg:col-span-7 space-y-4">
+                    <span class="inline-block px-3.5 py-1 rounded-full bg-gold/20 text-gold text-xs font-bold border border-gold/30">
+                        <i class="fa-solid fa-gift ml-1"></i> أهدي من تحبين • باقات الهدايا والتغليف الفاخر
+                    </span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold leading-tight">
+                        أهدي من تحبين عباية بتغليف ملكي وطباعة اسمها داخل الصندوق
+                    </h2>
+                    <p class="text-cream-200 text-sm sm:text-base leading-relaxed">
+                        نوفر تغليفاً فاخراً مقاوماً للظروف المناخية مع شريط حريري وبطاقة إهداء معطرة، بالإضافة إلى طباعة اسم المهدى إليها باللون الذهبي داخل الصندوق لإطلالة استثنائية.
+                    </p>
+
+                    <div class="space-y-3 pt-2 max-w-xl">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-xs text-gold font-bold mb-1">اسم المهدى إليها (يُطبع داخل الصندوق)</label>
+                                <input type="text" id="gift-recipient-name" placeholder="مثال: نورة العتيبي" class="w-full px-4 py-3 rounded-xl bg-charcoal-light border border-gold/40 text-white placeholder-cream-200/50 text-sm focus:outline-none focus:border-gold">
+                            </div>
+                            <div>
+                                <label class="block text-xs text-gold font-bold mb-1">رسالة الإهداء على البطاقة</label>
+                                <input type="text" id="gift-card-message" placeholder="مثال: كل عام وأنتِ أجمل.." class="w-full px-4 py-3 rounded-xl bg-charcoal-light border border-gold/40 text-white placeholder-cream-200/50 text-sm focus:outline-none focus:border-gold">
+                            </div>
+                        </div>
+                        <button type="button" onclick="addGiftBoxToCart()" class="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-gold hover:bg-gold-light text-charcoal font-extrabold text-sm transition shadow-lg flex items-center justify-center gap-2 cursor-pointer">
+                            <i class="fa-solid fa-gift"></i>
+                            <span>أضيفي باقة الإهداء للسلة - 45 ريال</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-5 flex justify-center">
+                    <div class="bg-charcoal-light border-2 border-gold/50 rounded-3xl p-6 text-center max-w-sm w-full shadow-2xl space-y-3">
+                        <div class="w-16 h-16 mx-auto rounded-2xl bg-burgundy/40 border border-gold/50 flex items-center justify-center text-gold text-2xl">
+                            <i class="fa-solid fa-box-open"></i>
+                        </div>
+                        <div>
+                            <div class="font-english text-2xl font-bold tracking-widest text-gold">DYA</div>
+                            <div class="text-[11px] text-cream-200 tracking-wider">Design Your Abaya • Luxury Box</div>
+                        </div>
+                        <div class="py-3 px-4 rounded-2xl bg-charcoal border border-gold/30 space-y-1">
+                            <span class="text-[10px] text-cream-200/70 block">معاينة الطباعة الذهبية داخل الصندوق:</span>
+                            <div id="live-gift-preview" class="text-gold-light font-bold text-base">
+                                "صُنع بكل حب خصيصاً لكِ"
+                            </div>
+                            <div id="live-gift-msg-preview" class="text-xs text-cream-200/80 italic">
+                                بطاقة إهداء معطرة بلمسة DYA
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- التذييل -->
+    <footer class="bg-charcoal text-cream-200 pt-14 pb-8 border-t border-gold/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 pb-10 border-b border-cream-200/10">
+                <div class="md:col-span-2 space-y-3">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-burgundy text-gold flex items-center justify-center font-english font-bold text-lg">DYA</div>
+                        <span class="font-english text-xl font-bold text-white tracking-widest">Design Your Abaya</span>
+                    </div>
+                    <p class="text-sm text-cream-200/80 max-w-md leading-relaxed">
+                        من فكرتك إلى عبايتك — متجر إلكتروني سعودي يجمع بين العبايات المقترحة الجاهزة واستوديو التخصيص التفاعلي بأعلى معايير الجودة والمرونة.
+                    </p>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-bold mb-3">روابط سريعة</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#studio" class="hover:text-gold transition">صممي عبايتك</a></li>
+                        <li><a href="#ready-made" class="hover:text-gold transition">العبايات المقترحة</a></li>
+                        <li><a href="#order-journey" class="hover:text-gold transition">رحلة الطلب</a></li>
+                        <li><a href="#gift-packages" class="hover:text-gold transition">أهدي من تحبين</a></li>
+                        <li><button type="button" onclick="openAuthPortal('login')" class="hover:text-gold transition text-right cursor-pointer">تسجيل الدخول / إنشاء حساب</button></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-bold mb-3">وسائل الدفع والشحن</h4>
+                    <div class="flex flex-wrap gap-2 text-xs">
+                        <span class="px-3 py-1.5 rounded-lg bg-charcoal-light border border-cream-200/10 font-bold text-white">مدى mada</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-charcoal-light border border-cream-200/10 font-bold text-white">Apple Pay</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-charcoal-light border border-cream-200/10 font-bold text-white">VISA / MC</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-charcoal-light border border-cream-200/10 font-bold text-gold">تمارا / تابي</span>
+                    </div>
+                    <p class="text-xs text-cream-200/60 mt-3">شحن سريع لجميع مناطق المملكة أو استلام من المتجر.</p>
+                </div>
+            </div>
+
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-cream-200/60 gap-2">
+                <p>© 2026 متجر DYA (Design Your Abaya) - جميع الحقوق محفوظة.</p>
+                <p>DYA • صممي عبايتكِ بأناقة</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===================================================================== -->
+    <!-- السلة وإتمام الدفع والتوصيل / الاستلام                                -->
+    <!-- ===================================================================== -->
+    <div id="cart-drawer" class="fixed inset-0 z-50 hidden">
+        <div onclick="toggleCart(false)" class="fixed inset-0 bg-charcoal/60 backdrop-blur-sm"></div>
+        <div class="fixed inset-y-0 left-0 max-w-full flex">
+            <div class="w-screen max-w-md bg-cream-50 shadow-2xl flex flex-col border-r border-cream-200">
+                <div class="p-6 bg-charcoal text-cream-50 flex items-center justify-between">
+                    <div class="flex items-center gap-2.5">
+                        <i class="fa-solid fa-bag-shopping text-gold text-xl"></i>
+                        <h3 class="font-bold text-lg">سلة التسوق (<span id="cart-count-title">0</span>)</h3>
+                    </div>
+                    <button type="button" onclick="toggleCart(false)" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center cursor-pointer">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+
+                <div id="cart-items-container" class="flex-1 overflow-y-auto p-6 space-y-4"></div>
+
+                <!-- قسم الدفع والتوصيل -->
+                <div id="checkout-panel" class="hidden border-t border-cream-200 bg-cream-100/80 p-5 space-y-4 max-h-[58vh] overflow-y-auto">
+                    <div class="flex items-center justify-between">
+                        <h4 class="font-extrabold text-sm text-burgundy flex items-center gap-1.5">
+                            <i class="fa-solid fa-lock"></i> إتمام الطلب والدفع الإلكتروني
+                        </h4>
+                        <span class="text-[11px] bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full font-bold">دفع مشفر SSL</span>
+                    </div>
+
+                    <div class="space-y-2">
+                        <label class="block text-xs font-bold text-charcoal">طريقة الاستلام والتوصيل</label>
+                        <div class="grid grid-cols-2 gap-2">
+                            <button type="button" id="del-home-btn" onclick="setDeliveryMethod('home')" class="p-2.5 rounded-xl border-2 border-burgundy bg-white text-xs font-bold text-right cursor-pointer">
+                                <div class="text-burgundy"><i class="fa-solid fa-truck-fast ml-1"></i> توصيل للمنزل</div>
+                                <div class="text-[10px] text-charcoal-muted mt-0.5">25 ريال (مجاني فوق 500)</div>
+                            </button>
+                            <button type="button" id="del-pickup-btn" onclick="setDeliveryMethod('pickup')" class="p-2.5 rounded-xl border border-cream-300 bg-white text-xs font-bold text-right cursor-pointer">
+                                <div class="text-charcoal"><i class="fa-solid fa-store ml-1 text-gold-dark"></i> استلام من المتجر</div>
+                                <div class="text-[10px] text-emerald-700 mt-0.5">مجاناً (الرياض / المدينة)</div>
+                            </button>
+                        </div>
+
+                        <div id="delivery-address-fields" class="space-y-2 pt-1">
+                            <div class="grid grid-cols-2 gap-2">
+                                <select id="checkout-city" class="p-2.5 rounded-xl bg-white border border-cream-300 text-xs font-bold">
+                                    <option value="الرياض">الرياض</option>
+                                    <option value="جدة">جدة</option>
+                                    <option value="المدينة المنورة">المدينة المنورة</option>
+                                    <option value="الدمام والخبر">الدمام والخبر</option>
+                                    <option value="مكة المكرمة">مكة المكرمة</option>
+                                    <option value="أبها وخميس مشيط">أبها وخميس مشيط</option>
+                                </select>
+                                <input type="tel" id="checkout-phone" placeholder="رقم الجوال (05xxxxxxxx)" class="p-2.5 rounded-xl bg-white border border-cream-300 text-xs">
+                            </div>
+                            <input type="text" id="checkout-address" placeholder="الحي، اسم الشارع، رقم المنزل" class="w-full p-2.5 rounded-xl bg-white border border-cream-300 text-xs">
+                        </div>
+                    </div>
+
+                    <div class="space-y-2">
+                        <label class="block text-xs font-bold text-charcoal">وسيلة الدفع الإلكتروني</label>
+                        <div class="grid grid-cols-3 gap-2 text-xs font-bold">
+                            <button type="button" id="pay-card-btn" onclick="setPaymentMethod('card')" class="p-2.5 rounded-xl border-2 border-burgundy bg-white text-charcoal cursor-pointer">بطاقة / مدى</button>
+                            <button type="button" id="pay-apple-btn" onclick="setPaymentMethod('apple')" class="p-2.5 rounded-xl border border-cream-300 bg-white text-charcoal cursor-pointer"><i class="fa-brands fa-apple ml-1"></i>Pay</button>
+                            <button type="button" id="pay-installment-btn" onclick="setPaymentMethod('installment')" class="p-2.5 rounded-xl border border-cream-300 bg-white text-charcoal cursor-pointer">تمارا / تابي</button>
+                        </div>
+
+                        <!-- تفاصيل البطاقة البنكية ثلاثية الأبعاد (تبدأ فارغة) -->
+                        <div id="card-payment-box" class="bg-white p-3.5 rounded-2xl border border-cream-300 space-y-3">
+                            <div class="card-scene">
+                                <div id="bank-card-flipper" class="card-flipper">
+                                    <div class="card-face p-4 text-cream-50 flex flex-col justify-between">
+                                        <div class="flex items-center justify-between">
+                                            <i class="fa-solid fa-wifi rotate-90 text-gold text-base"></i>
+                                            <span id="card-brand-badge" class="px-2.5 py-0.5 rounded-md bg-white/15 border border-gold/40 text-gold text-[11px] font-extrabold tracking-wider">MADA • مدى</span>
+                                        </div>
+                                        <div id="card-preview-number" class="font-mono text-sm sm:text-base tracking-widest text-white/95" dir="ltr">•••• •••• •••• ••••</div>
+                                        <div class="flex items-end justify-between text-[10px]">
+                                            <div>
+                                                <span class="text-cream-200/60 block">حامل البطاقة</span>
+                                                <span id="card-preview-holder" class="font-bold tracking-wider uppercase text-white">CARD HOLDER</span>
+                                            </div>
+                                            <div>
+                                                <span class="text-cream-200/60 block">تاريخ الانتهاء</span>
+                                                <span id="card-preview-expiry" class="font-mono font-bold text-gold" dir="ltr">MM/YY</span>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="card-face card-back text-cream-50 flex flex-col justify-between overflow-hidden">
+                                        <div class="w-full h-9 bg-charcoal mt-4"></div>
+                                        <div class="px-4 pb-4 space-y-1">
+                                            <span class="text-[10px] text-cream-200/70 block text-left">رمز الأمان CVV</span>
+                                            <div class="bg-white text-charcoal font-mono font-extrabold text-xs px-3 py-1.5 rounded-lg text-left tracking-widest" dir="ltr">
+                                                <span id="card-preview-cvv">•••</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="block text-[11px] font-bold text-charcoal-muted mb-1">الاسم على البطاقة</label>
+                                <input type="text" id="card-holder-input" value="" placeholder="الاسم كما هو مكتوب على البطاقة" oninput="updateBankCardPreview()" class="w-full p-2.5 rounded-xl bg-cream-50 border border-cream-300 text-xs font-bold focus:outline-none focus:border-burgundy">
+                            </div>
+
+                            <div>
+                                <label class="block text-[11px] font-bold text-charcoal-muted mb-1">رقم البطاقة (16 رقم)</label>
+                                <input type="text" id="card-number-input" value="" placeholder="0000 0000 0000 0000" maxlength="19" oninput="formatCardNumberInput(this); updateBankCardPreview();" class="w-full p-2.5 rounded-xl bg-cream-50 border border-cream-300 text-xs font-mono text-left focus:outline-none focus:border-burgundy" dir="ltr">
+                            </div>
+
+                            <div class="grid grid-cols-2 gap-2">
+                                <div>
+                                    <label class="block text-[11px] font-bold text-charcoal-muted mb-1">تاريخ الانتهاء (MM/YY)</label>
+                                    <input type="text" id="card-expiry-input" value="" placeholder="MM/YY" maxlength="5" oninput="formatCardExpiryInput(this); updateBankCardPreview();" class="w-full p-2.5 rounded-xl bg-cream-50 border border-cream-300 text-xs font-mono text-center focus:outline-none focus:border-burgundy" dir="ltr">
+                                </div>
+                                <div>
+                                    <label class="block text-[11px] font-bold text-charcoal-muted mb-1">رمز الأمان (CVV)</label>
+                                    <input type="password" id="card-cvv-input" value="" placeholder="•••" maxlength="4" onfocus="flipBankCard(true)" onblur="flipBankCard(false)" oninput="updateBankCardPreview()" class="w-full p-2.5 rounded-xl bg-cream-50 border border-cream-300 text-xs font-mono text-center focus:outline-none focus:border-burgundy" dir="ltr">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- تفاصيل تمارا / تابي -->
+                        <div id="installment-payment-box" class="hidden bg-white p-3.5 rounded-2xl border border-cream-300 space-y-2.5 text-xs">
+                            <div class="flex items-center justify-between">
+                                <span class="font-extrabold text-burgundy">قسطيها على 4 دفعات بدون فوائد</span>
+                                <span class="text-[10px] bg-gold/20 text-charcoal px-2 py-0.5 rounded-full font-bold">تمارا / تابي</span>
+                            </div>
+                            <div id="installment-schedule-list" class="grid grid-cols-2 gap-1.5 text-[11px]"></div>
+                        </div>
+
+                        <!-- تفاصيل Apple Pay -->
+                        <div id="apple-payment-box" class="hidden bg-white p-3.5 rounded-2xl border border-cream-300 text-xs text-center space-y-1.5">
+                            <div class="font-extrabold text-charcoal"><i class="fa-brands fa-apple text-base ml-1"></i> Apple Pay Express</div>
+                            <p class="text-[11px] text-charcoal-muted">دفع فوري ومشفّر عبر جهازكِ دون الحاجة لإدخال بيانات البطاقة يدوياً.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ملخص السلة والأزرار -->
+                <div class="p-6 bg-cream-100 border-t border-cream-200 space-y-3">
+                    <div class="flex gap-2">
+                        <input type="text" id="promo-code-input" placeholder="كود الخصم (مثال: DYA10)" class="flex-1 px-3.5 py-2 rounded-xl bg-white border border-cream-300 text-xs font-bold uppercase">
+                        <button type="button" onclick="applyPromoCode()" class="px-4 py-2 rounded-xl bg-charcoal text-gold text-xs font-bold hover:bg-charcoal-light transition cursor-pointer">تطبيق</button>
+                    </div>
+
+                    <div class="space-y-1 text-xs">
+                        <div class="flex justify-between text-charcoal-muted">
+                            <span>المجموع الفرعي:</span>
+                            <span id="cart-subtotal" class="font-bold text-charcoal">0 ريال</span>
+                        </div>
+                        <div class="flex justify-between text-emerald-700">
+                            <span>الخصم:</span>
+                            <span id="cart-discount" class="font-bold">- 0 ريال</span>
+                        </div>
+                        <div class="flex justify-between text-charcoal-muted">
+                            <span>رسوم التوصيل:</span>
+                            <span id="cart-delivery-fee" class="font-bold text-charcoal">25 ريال</span>
+                        </div>
+                        <div class="flex justify-between text-base font-extrabold text-burgundy pt-2 border-t border-cream-300">
+                            <span>الإجمالي المستحق:</span>
+                            <span id="cart-total">0 ريال</span>
+                        </div>
+                    </div>
+
+                    <div id="cart-step-1-actions">
+                        <button type="button" onclick="proceedToCheckout()" class="w-full py-3.5 rounded-2xl bg-burgundy hover:bg-burgundy-dark text-white font-bold text-sm shadow-lg transition cursor-pointer">
+                            إتمام الطلب وتحديد التوصيل والدفع
+                        </button>
+                    </div>
+
+                    <div id="cart-step-2-actions" class="hidden flex gap-2">
+                        <button type="button" onclick="backToCartSummary()" class="px-4 py-3.5 rounded-2xl bg-cream-200 text-charcoal font-bold text-xs cursor-pointer">رجوع</button>
+                        <button type="button" onclick="confirmOrderAndPay()" class="flex-1 py-3.5 rounded-2xl bg-burgundy hover:bg-burgundy-dark text-white font-bold text-sm shadow-lg transition cursor-pointer">
+                            <i class="fa-solid fa-shield-check text-gold ml-1"></i> تأكيد الطلب والدفع الآن
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- نافذة رمز التحقق البنكي (OTP)                                         -->
+    <!-- ===================================================================== -->
+    <div id="otp-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-charcoal/70 backdrop-blur-sm">
+        <div class="bg-cream-50 rounded-3xl max-w-sm w-full p-6 border border-gold/40 shadow-2xl space-y-4 text-center">
+            <div class="w-12 h-12 mx-auto rounded-2xl bg-burgundy/10 text-burgundy flex items-center justify-center text-xl">
+                <i class="fa-solid fa-mobile-screen-button"></i>
+            </div>
+            <div>
+                <h3 class="font-extrabold text-lg text-charcoal">رمز التحقق البنكي (OTP)</h3>
+                <p class="text-xs text-charcoal-muted mt-1">تم إرسال رمز تحقق مكون من 4 أرقام إلى جوالكِ لإتمام العملية بأمان.</p>
+            </div>
+            <input type="text" id="otp-code-input" value="4829" maxlength="4" oninput="this.value = this.value.replace(/\D/g, '')" class="w-40 mx-auto block p-3 rounded-xl bg-white border-2 border-burgundy text-center font-mono text-xl font-extrabold tracking-[0.5em]" dir="ltr">
+            <div class="flex gap-2 pt-1">
+                <button type="button" onclick="closeModal('otp-modal')" class="flex-1 py-2.5 rounded-xl bg-cream-200 text-charcoal text-xs font-bold cursor-pointer">إلغاء</button>
+                <button type="button" onclick="verifyOtpAndCompleteOrder()" class="flex-1 py-2.5 rounded-xl bg-burgundy hover:bg-burgundy-dark text-white text-xs font-extrabold cursor-pointer">تأكيد الرمز</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- نافذة الفاتورة الضريبية المبسطة                                     -->
+    <!-- ===================================================================== -->
+    <div id="invoice-modal" class="fixed inset-0 z-50 hidden overflow-y-auto bg-charcoal/70 backdrop-blur-sm p-4">
+        <div class="min-h-full flex items-center justify-center">
+            <div id="printable-invoice" class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 border border-cream-300 shadow-2xl space-y-5">
+                <div class="flex items-start justify-between border-b border-cream-200 pb-4">
+                    <div>
+                        <span class="font-english text-2xl font-bold tracking-widest text-burgundy block">DYA</span>
+                        <span class="text-xs text-charcoal-muted">فاتورة ضريبية مبسطة • Simplified Tax Invoice</span>
+                    </div>
+                    <div class="text-left text-xs">
+                        <div class="font-extrabold text-charcoal" id="inv-order-id">#DYA-0000</div>
+                        <div class="text-charcoal-muted" id="inv-order-date"></div>
+                    </div>
+                </div>
+
+                <div class="bg-cream-50 rounded-2xl p-3.5 text-xs space-y-1 border border-cream-200">
+                    <div><strong class="text-charcoal">العميلة:</strong> <span id="inv-customer-name"></span></div>
+                    <div><strong class="text-charcoal">الاستلام / التوصيل:</strong> <span id="inv-delivery-info"></span></div>
+                    <div><strong class="text-charcoal">وسيلة الدفع:</strong> <span id="inv-payment-info"></span></div>
+                </div>
+
+                <div id="inv-items-list" class="divide-y divide-cream-200 text-xs"></div>
+
+                <div class="border-t border-cream-200 pt-3 space-y-1 text-xs">
+                    <div class="flex justify-between text-charcoal-muted"><span>المجموع الفرعي:</span><span id="inv-subtotal"></span></div>
+                    <div class="flex justify-between text-emerald-700"><span>الخصم:</span><span id="inv-discount"></span></div>
+                    <div class="flex justify-between text-charcoal-muted"><span>رسوم التوصيل:</span><span id="inv-delivery"></span></div>
+                    <div class="flex justify-between text-sm font-extrabold text-burgundy pt-2 border-t border-cream-200"><span>الإجمالي المدفوع (شامل الضريبة):</span><span id="inv-total"></span></div>
+                </div>
+
+                <div class="flex items-center justify-between bg-cream-50 p-3.5 rounded-2xl border border-cream-200">
+                    <div class="text-[11px] text-charcoal-muted space-y-0.5">
+                        <div class="font-bold text-charcoal">الرقم الضريبي: 310489201400003</div>
+                        <div>يمكنكِ تعديل الطلب خلال 12 ساعة قبل القص مجاناً.</div>
+                    </div>
+                    <div class="w-12 h-12 rounded-xl bg-charcoal text-gold flex items-center justify-center text-xl shrink-0">
+                        <i class="fa-solid fa-qrcode"></i>
+                    </div>
+                </div>
+
+                <div class="flex gap-2 print:hidden">
+                    <button type="button" onclick="window.print()" class="flex-1 py-3 rounded-xl bg-charcoal text-cream-50 text-xs font-bold hover:bg-charcoal-light transition cursor-pointer">
+                        <i class="fa-solid fa-print ml-1 text-gold"></i> طباعة الفاتورة
+                    </button>
+                    <button type="button" onclick="closeModal('invoice-modal')" class="flex-1 py-3 rounded-xl bg-burgundy text-white text-xs font-bold hover:bg-burgundy-dark transition cursor-pointer">
+                        إغلاق
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- واجهة تسجيل الدخول / إنشاء حساب / لوحة العميلة (Split-Panel View)    -->
+    <!-- ===================================================================== -->
+    <div id="account-modal" class="fixed inset-0 z-50 hidden overflow-y-auto bg-cream-50">
+        <div id="account-login-view" class="min-h-screen w-full grid grid-cols-1 lg:grid-cols-12">
+            <!-- اللوحة الرئيسية -->
+            <div class="lg:col-span-7 bg-[#FAF7F2] flex flex-col justify-between p-6 sm:p-10 lg:p-12 border-l border-cream-200">
+                <div class="flex items-center justify-between gap-3">
+                    <a href="#home" onclick="continueAsGuest()" class="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-charcoal hover:text-burgundy transition">
+                        <span class="w-8 h-8 rounded-xl bg-charcoal text-gold flex items-center justify-center font-english font-bold text-sm">DYA</span>
+                        <span>Design Your Abaya</span>
+                    </a>
+
+                    <button type="button" onclick="continueAsGuest()" class="px-3.5 py-2 rounded-xl bg-cream-100 hover:bg-cream-200 text-charcoal text-xs font-bold border border-cream-300 flex items-center gap-1.5 transition cursor-pointer">
+                        <span>العودة للمتجر</span>
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+
+                <div class="max-w-md w-full mx-auto my-8 space-y-5">
+                    <div class="grid grid-cols-2 p-1 rounded-2xl bg-cream-100 border border-cream-300 text-xs sm:text-sm font-extrabold">
+                        <button type="button" id="auth-mode-login" onclick="setAuthMode('login')" class="py-2.5 rounded-xl bg-[#4A0E17] text-white shadow-sm transition cursor-pointer">
+                            تسجيل الدخول
+                        </button>
+                        <button type="button" id="auth-mode-register" onclick="setAuthMode('register')" class="py-2.5 rounded-xl text-charcoal hover:text-[#4A0E17] transition cursor-pointer">
+                            إنشاء حساب
+                        </button>
+                    </div>
+
+                    <div>
+                        <h2 id="auth-heading-title" class="text-2xl sm:text-3xl font-extrabold text-charcoal">تسجيل الدخول</h2>
+                        <p id="auth-heading-subtitle" class="text-xs sm:text-sm text-charcoal-muted mt-1">أهلاً بكِ في DYA — سجلي دخولكِ لمتابعة مقاساتكِ وطلباتكِ</p>
+                    </div>
+
+                    <div class="p-4 rounded-2xl bg-[#FBF4E4] border border-[#D4A373]/50 space-y-2 text-xs text-charcoal">
+                        <div class="font-extrabold text-[#4A0E17] flex items-center gap-1.5">
+                            <i class="fa-solid fa-gem text-[#C5A059]"></i>
+                            <span>تجربة تفصيل متكاملة مع DYA</span>
+                        </div>
+                        <p class="text-charcoal-muted leading-relaxed">
+                            احفظي مقاساتكِ الدقيقة (الطول، العرض، طول الكم) مرة واحدة واسترجعيها بضغطة زر في استوديو التصميم التفاعلي، مع إمكانية التصفح الفوري كضيفة في أي وقت.
+                        </p>
+                    </div>
+
+                    <button type="button" onclick="continueAsGuest()" class="w-full py-3 px-4 rounded-xl bg-cream-100 hover:bg-cream-200 border border-cream-300 text-charcoal font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition cursor-pointer">
+                        <i class="fa-regular fa-user text-[#4A0E17]"></i>
+                        <span>المتابعة كضيف</span>
+                    </button>
+
+                    <div class="relative flex items-center py-0.5">
+                        <div class="flex-grow border-t border-cream-300"></div>
+                        <span id="auth-divider-label" class="px-3 text-[11px] text-charcoal-muted font-medium">أو عبر البريد الإلكتروني وكلمة المرور</span>
+                        <div class="flex-grow border-t border-cream-300"></div>
+                    </div>
+
+                    <form id="accLoginForm" onsubmit="handleCustomerLogin(event);" class="space-y-3.5">
+                        <div id="register-name-wrapper" class="hidden">
+                            <label for="login-name" class="block text-xs font-extrabold text-charcoal mb-1">الاسم الكامل</label>
+                            <div class="relative">
+                                <input type="text" id="login-name" value="" placeholder="اسمك الكامل" class="w-full p-3 pr-10 rounded-xl bg-white border border-cream-300 text-sm font-bold focus:outline-none focus:border-[#4A0E17]">
+                                <i class="fa-regular fa-user absolute right-3.5 top-1/2 -translate-y-1/2 text-charcoal-muted text-xs"></i>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="accContactInput" class="block text-xs font-extrabold text-charcoal mb-1">البريد الإلكتروني</label>
+                            <div class="relative">
+                                <input type="text" id="accContactInput" value="" placeholder="you@example.com" oninput="handleEmailEnglishOnly(this)" required class="w-full p-3 pr-10 rounded-xl bg-white border border-cream-300 text-sm font-medium text-left focus:outline-none focus:border-[#4A0E17]" dir="ltr">
+                                <i class="fa-regular fa-envelope absolute right-3.5 top-1/2 -translate-y-1/2 text-charcoal-muted text-xs"></i>
+                            </div>
+                            <p id="accEmailWarning" role="alert" class="hidden mt-1.5 p-2.5 rounded-xl bg-red-50 border border-red-300 text-xs text-[#4A0E17] font-extrabold flex items-start gap-1.5">
+                                <i class="fa-solid fa-triangle-exclamation text-red-600 mt-0.5 shrink-0"></i>
+                                <span>يُسمح بكتابة البريد الإلكتروني باللغة الإنجليزية فقط — يرجى تبديل لوحة المفاتيح إلى الإنجليزية.</span>
+                            </p>
+                        </div>
+
+                        <div id="register-phone-wrapper" class="hidden">
+                            <label for="register-phone" class="block text-xs font-extrabold text-charcoal mb-1">رقم الجوال</label>
+                            <div class="flex gap-2" dir="ltr">
+                                <span class="px-3 py-3 rounded-xl bg-cream-100 border border-cream-300 text-xs font-extrabold text-charcoal flex items-center gap-1.5 shrink-0">
+                                    <span>+966</span>
+                                    <span class="text-[10px] text-charcoal-muted">SA</span>
+                                </span>
+                                <input type="tel" id="register-phone" value="" placeholder="50 000 0000" oninput="this.value = this.value.replace(/[^\d\s]/g, '')" class="w-full p-3 rounded-xl bg-white border border-cream-300 text-sm font-mono font-bold text-left focus:outline-none focus:border-[#4A0E17]">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="login-password" class="block text-xs font-extrabold text-charcoal mb-1">كلمة المرور</label>
+                            <div class="relative">
+                                <input type="password" id="login-password" value="" placeholder="أدخلي كلمة المرور" required class="w-full p-3 pr-10 pl-11 rounded-xl bg-white border border-cream-300 text-sm text-left focus:outline-none focus:border-[#4A0E17]" dir="ltr">
+                                <i class="fa-solid fa-lock absolute right-3.5 top-1/2 -translate-y-1/2 text-charcoal-muted text-xs"></i>
+                                <button type="button" onclick="toggleLoginPasswordVisibility()" aria-label="إظهار أو إخفاء كلمة المرور" class="absolute inset-y-0 left-0 px-3 flex items-center text-charcoal-muted hover:text-[#4A0E17] transition cursor-pointer">
+                                    <i id="login-password-icon" class="fa-regular fa-eye"></i>
+                                </button>
+                            </div>
+                            <p id="password-policy-note" class="hidden text-[11px] text-charcoal-muted mt-1.5 leading-relaxed">
+                                <i class="fa-solid fa-circle-info text-[#8E3B46] ml-1"></i>
+                                8 أحرف على الأقل، وحرف كبير وصغير ورقم ورمز.
+                            </p>
+                        </div>
+
+                        <label id="register-whatsapp-wrapper" class="hidden flex items-center gap-2.5 text-xs text-charcoal cursor-pointer select-none pt-0.5">
+                            <input type="checkbox" id="register-whatsapp-opt" class="w-4 h-4 accent-[#4A0E17] rounded">
+                            <span>أرسلوا لي تحديثات الطلبات والعروض الحصرية عبر واتساب</span>
+                        </label>
+
+                        <div class="p-3 rounded-xl bg-white border border-cream-300 flex items-center justify-between gap-3">
+                            <button type="button" onclick="toggleSecurityCheck()" class="flex items-center gap-3 text-right cursor-pointer">
+                                <span id="security-check-box" class="w-6 h-6 rounded-lg bg-emerald-600 text-white flex items-center justify-center text-xs shadow-sm transition">
+                                    <i id="security-check-icon" class="fa-solid fa-check"></i>
+                                </span>
+                                <div>
+                                    <span id="security-check-label" class="text-xs font-extrabold text-charcoal block">تحقق الأمان — تم التحقق بنجاح ✓</span>
+                                    <span class="text-[10px] text-charcoal-muted">اتصال آمن ومشفر لحماية حسابكِ</span>
+                                </div>
+                            </button>
+                            <span class="px-2 py-1 rounded-md bg-cream-100 border border-cream-200 text-[10px] font-english font-bold tracking-wider text-[#4A0E17]">DYA GUARD</span>
+                        </div>
+
+                        <button type="submit" id="auth-submit-btn" class="w-full py-3.5 rounded-xl bg-[#4A0E17] hover:bg-burgundy-dark text-white font-extrabold text-sm transition shadow-md flex items-center justify-center gap-2 cursor-pointer">
+                            <i id="auth-submit-icon" class="fa-solid fa-arrow-right-to-bracket text-[#D4A373]"></i>
+                            <span id="auth-submit-text">تسجيل الدخول</span>
+                        </button>
+                    </form>
+
+                    <div class="pt-2 text-center space-y-2 text-xs">
+                        <p id="auth-switch-prompt" class="text-charcoal-muted">
+                            ليس لديكِ حساب؟
+                            <button type="button" onclick="setAuthMode('register')" class="text-[#4A0E17] font-extrabold hover:underline cursor-pointer">إنشاء حساب</button>
+                        </p>
+                        <p class="text-[11px] text-charcoal-muted flex items-center justify-center gap-1.5">
+                            <i class="fa-solid fa-shield-check text-emerald-700"></i>
+                            <span>آمن ومشفّر — لن نشارك بياناتكِ أو مقاساتكِ مع أي طرف ثالث</span>
+                        </p>
+                    </div>
+                </div>
+
+                <div class="text-center text-[11px] text-charcoal-muted">
+                    DYA • Design Your Abaya — صممي عبايتكِ بأناقة
+                </div>
+            </div>
+
+            <!-- اللوحة الجانبية اليمنى -->
+            <div class="hidden lg:flex lg:col-span-5 bg-gradient-to-br from-[#4A0E17] via-[#360910] to-[#1C1917] text-cream-50 p-10 xl:p-12 flex-col justify-between relative overflow-hidden">
+                <div class="absolute -top-24 -left-24 w-72 h-72 rounded-full bg-[#D4A373]/15 blur-3xl pointer-events-none"></div>
+                <div class="absolute bottom-0 right-0 w-80 h-80 rounded-full bg-[#8E3B46]/25 blur-3xl pointer-events-none"></div>
+
+                <div class="relative z-10 flex items-center justify-between border-b border-white/10 pb-6">
+                    <div>
+                        <span class="font-english text-2xl font-bold tracking-widest text-[#D4A373] block">DYA</span>
+                        <span class="text-xs text-cream-200/80">Design Your Abaya • عالم التفصيل الراقي</span>
+                    </div>
+                    <span class="px-3 py-1 rounded-full bg-white/10 border border-[#D4A373]/40 text-[#D4A373] text-[11px] font-bold">
+                        مزايا العضوية
+                    </span>
+                </div>
+
+                <div class="relative z-10 space-y-6 my-auto py-8">
+                    <div class="space-y-2">
+                        <h3 class="text-3xl font-extrabold leading-snug text-white">
+                            إطلالة مصممة لكِ
+                            <span class="block text-[#D4A373] mt-1">بأعلى دقة وفخامة</span>
+                        </h3>
+                        <p class="text-sm text-cream-200/80 leading-relaxed">
+                            استمتعي بتجربة متكاملة تجمع بين تفصيل العبايات حسب مقاسكِ، وحفظ قياساتكِ، وتجربة دفع وشحن سلسة.
+                        </p>
+                    </div>
+
+                    <ul class="space-y-4 text-sm">
+                        <li class="flex items-start gap-3.5 bg-white/5 border border-white/10 rounded-2xl p-3.5">
+                            <span class="w-8 h-8 rounded-xl bg-[#D4A373]/20 text-[#D4A373] flex items-center justify-center shrink-0 mt-0.5">
+                                <i class="fa-solid fa-wand-magic-sparkles text-xs"></i>
+                            </span>
+                            <div>
+                                <div class="font-extrabold text-white">تخصيص عبايتك وتفصيلها بمقاسك</div>
+                                <div class="text-xs text-cream-200/75 mt-0.5">اختاري القماش، اللون، القصة، الأكمام، والتطريز أو الشك حسب ذوقكِ.</div>
+                            </div>
+                        </li>
+
+                        <li class="flex items-start gap-3.5 bg-white/5 border border-white/10 rounded-2xl p-3.5">
+                            <span class="w-8 h-8 rounded-xl bg-[#D4A373]/20 text-[#D4A373] flex items-center justify-center shrink-0 mt-0.5">
+                                <i class="fa-solid fa-ruler-combined text-xs"></i>
+                            </span>
+                            <div>
+                                <div class="font-extrabold text-white">حفظ المقاسات الإلكترونية للطلبات القادمة</div>
+                                <div class="text-xs text-cream-200/75 mt-0.5">سجلي الطول والعرض وطول الكم مرة واحدة لتسهيل طلباتكِ المستقبلية.</div>
+                            </div>
+                        </li>
+
+                        <li class="flex items-start gap-3.5 bg-white/5 border border-white/10 rounded-2xl p-3.5">
+                            <span class="w-8 h-8 rounded-xl bg-[#D4A373]/20 text-[#D4A373] flex items-center justify-center shrink-0 mt-0.5">
+                                <i class="fa-solid fa-route text-xs"></i>
+                            </span>
+                            <div>
+                                <div class="font-extrabold text-white">تتبع مراحل التفصيل والتوصيل بوضوح</div>
+                                <div class="text-xs text-cream-200/75 mt-0.5">وضوح كامل لمراحل التنفيذ مع مرونة تعديل الطلب خلال أول 12 ساعة.</div>
+                            </div>
+                        </li>
+
+                        <li class="flex items-start gap-3.5 bg-white/5 border border-white/10 rounded-2xl p-3.5">
+                            <span class="w-8 h-8 rounded-xl bg-[#D4A373]/20 text-[#D4A373] flex items-center justify-center shrink-0 mt-0.5">
+                                <i class="fa-solid fa-gift text-xs"></i>
+                            </span>
+                            <div>
+                                <div class="font-extrabold text-white">تغليف هدايا فاخر وإهداء مخصص</div>
+                                <div class="text-xs text-cream-200/75 mt-0.5">صندوق أنيق مقاوم للظروف المناخية مع طباعة اسم المهدى إليها بالداخل.</div>
+                            </div>
+                        </li>
+
+                        <li class="flex items-start gap-3.5 bg-white/5 border border-white/10 rounded-2xl p-3.5">
+                            <span class="w-8 h-8 rounded-xl bg-[#D4A373]/20 text-[#D4A373] flex items-center justify-center shrink-0 mt-0.5">
+                                <i class="fa-solid fa-shield-halved text-xs"></i>
+                            </span>
+                            <div>
+                                <div class="font-extrabold text-white">دفع آمن عبر مدى وApple Pay وتمارا وتابي</div>
+                                <div class="text-xs text-cream-200/75 mt-0.5">خيارات دفع مرنة وفاتورة ضريبية إلكترونية فورية لكل طلب.</div>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="relative z-10 pt-4 border-t border-white/10 flex items-center justify-between text-xs text-cream-200/70">
+                    <span>خياطة دقيقة • جودة سعودية</span>
+                    <span class="text-[#D4A373] font-bold">مدى • Apple Pay • تمارا • تابي</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- لوحة الحساب النشط -->
+        <div id="accDashboardView" class="hidden min-h-screen w-full bg-[#FAF7F2] py-8 px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mx-auto bg-white rounded-3xl p-6 sm:p-8 border border-cream-300 shadow-xl space-y-6">
+                <div class="flex flex-wrap items-center justify-between gap-3 border-b border-cream-200 pb-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-12 h-12 rounded-2xl bg-[#4A0E17] text-[#D4A373] flex items-center justify-center font-bold text-lg shadow">
+                            <i class="fa-solid fa-crown"></i>
+                        </div>
+                        <div>
+                            <h3 id="profile-display-name" class="font-extrabold text-lg sm:text-xl text-charcoal"></h3>
+                            <p id="profile-display-email" class="text-xs text-charcoal-muted" dir="ltr"></p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <button type="button" onclick="continueAsGuest()" class="px-3.5 py-2 rounded-xl bg-cream-100 hover:bg-cream-200 text-charcoal text-xs font-bold border border-cream-300 transition cursor-pointer">
+                            العودة للمتجر
+                        </button>
+                        <button type="button" onclick="logoutUser()" class="text-xs text-[#4A0E17] font-extrabold hover:underline cursor-pointer">تسجيل خروج</button>
+                    </div>
+                </div>
+
+                <div class="flex gap-2 bg-cream-100 p-1.5 rounded-2xl border border-cream-200 text-xs font-bold">
+                    <button type="button" id="acc-tab-profile" onclick="switchAccountTab('profile')" class="flex-1 py-2.5 rounded-xl bg-[#4A0E17] text-white transition cursor-pointer">
+                        <i class="fa-solid fa-ruler-combined ml-1 text-[#D4A373]"></i> مقاساتي المحفوظة
+                    </button>
+                    <button type="button" id="acc-tab-orders" onclick="switchAccountTab('orders')" class="flex-1 py-2.5 rounded-xl text-charcoal-muted hover:text-charcoal transition cursor-pointer">
+                        <i class="fa-solid fa-box-open ml-1"></i> طلباتي السابقة (<span id="acc-orders-count">0</span>)
+                    </button>
+                </div>
+
+                <div id="acc-content-profile" class="space-y-4">
+                    <div class="bg-[#FBF4E4]/70 p-5 rounded-2xl border border-[#D4A373]/50 space-y-4">
+                        <h4 class="font-extrabold text-sm text-charcoal flex items-center gap-1.5">
+                            <i class="fa-solid fa-ruler text-[#4A0E17]"></i> ملف المقاسات الإلكترونية (بالإنش)
+                        </h4>
+                        <div class="grid grid-cols-3 gap-3 text-center">
+                            <div class="bg-white p-3.5 rounded-xl border border-cream-200">
+                                <span class="text-[11px] text-charcoal-muted block mb-1">الطول</span>
+                                <input type="number" id="acc-length" value="" placeholder="مثال: 54" min="45" max="70" class="w-full text-center font-extrabold text-base text-[#4A0E17] focus:outline-none">
+                            </div>
+                            <div class="bg-white p-3.5 rounded-xl border border-cream-200">
+                                <span class="text-[11px] text-charcoal-muted block mb-1">العرض</span>
+                                <input type="number" id="acc-width" value="" placeholder="مثال: 22" min="15" max="40" class="w-full text-center font-extrabold text-base text-[#4A0E17] focus:outline-none">
+                            </div>
+                            <div class="bg-white p-3.5 rounded-xl border border-cream-200">
+                                <span class="text-[11px] text-charcoal-muted block mb-1">طول الكم</span>
+                                <input type="number" id="acc-sleeve" value="" placeholder="مثال: 27" min="18" max="36" class="w-full text-center font-extrabold text-base text-[#4A0E17] focus:outline-none">
+                            </div>
+                        </div>
+                        <button type="button" onclick="updateProfileMeasurements()" class="w-full py-3 rounded-xl bg-[#4A0E17] hover:bg-burgundy-dark text-white text-xs sm:text-sm font-extrabold transition cursor-pointer">
+                            حفظ وتحديث المقاسات
+                        </button>
+                    </div>
+                </div>
+
+                <div id="acc-content-orders" class="hidden space-y-4">
+                    <div id="account-orders-list" class="space-y-3"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- إشعار منبثق -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- ===================================================================== -->
+    <!-- الكود البرمجي الكامل والمنسق بدون أخطاء أو تكرار                     -->
+    <!-- ===================================================================== -->
+    <script>
+        // 1. بيانات العبايات المقترحة (4 عبايات جاهزة بأسعار 250 - 290 ريال)
+        const readyProducts = [
+            {
+                id: 'ready-1',
+                name: 'عباية ليل كلوش كريب',
+                fabric: 'كريب ملكي فاخر',
+                desc: 'قصة كلوش انسيابية باللون الأسود الفاحم تمنحكِ حضوراً أنيقاً في كل مناسبة.',
+                price: 260,
+                styleVariant: 'layl-cloche'
+            },
+            {
+                id: 'ready-2',
+                name: 'عباية وردة عنابية مطرزة',
+                fabric: 'حرير مغسول وتطريز يدوي',
+                desc: 'عباية سوداء فاخرة مزينة بتطريز عنابي دقيق على الأكمام لإطلالة مسائية راقية.',
+                price: 290,
+                styleVariant: 'burgundy-rose'
+            },
+            {
+                id: 'ready-3',
+                name: 'عباية نجد بشت كلاسيك',
+                fabric: 'لنن طبيعي بارد',
+                desc: 'تصميم بشت سعودي أصيل بقصة مريحة وعملية تناسب إطلالاتكِ اليومية والدوام.',
+                price: 250,
+                styleVariant: 'najd-bisht'
+            },
+            {
+                id: 'ready-4',
+                name: 'عباية سحاب يومية عملية',
+                fabric: 'كريب كوري عملي',
+                desc: 'عباية عملية بسحاب أمامي مخفي وأكمام مريحة مصممة للاستخدام اليومي المتكرر.',
+                price: 275,
+                styleVariant: 'daily-zipper'
+            }
+        ];
+
+        function getEditorialAbayaArt(variant) {
+            const configs = {
+                'layl-cloche': {
+                    bgTop: '#EFE8DC',
+                    bgBottom: '#D8CBB8',
+                    fabricMain: '#181617',
+                    fabricShadow: '#0D0C0C',
+                    fabricHighlight: '#363133',
+                    cutPath: 'M122 54 L178 54 L204 82 L242 342 L58 342 L96 82 Z',
+                    leftSleeve: 'M98 80 L52 228 L78 235 L106 132 Z',
+                    rightSleeve: 'M202 80 L248 228 L222 235 L194 132 Z',
+                    decor: `
+                        <path d="M108 110 C98 185, 88 265, 76 340" stroke="rgba(255,255,255,0.08)" stroke-width="2" fill="none"/>
+                        <path d="M192 110 C202 185, 212 265, 224 340" stroke="rgba(255,255,255,0.08)" stroke-width="2" fill="none"/>
+                        <line x1="150" y1="88" x2="150" y2="342" stroke="#C5A059" stroke-opacity="0.35" stroke-width="1.2"/>
+                    `
+                },
+                'burgundy-rose': {
+                    bgTop: '#F3ECE4',
+                    bgBottom: '#DFD2C3',
+                    fabricMain: '#191617',
+                    fabricShadow: '#0C0B0B',
+                    fabricHighlight: '#3A3235',
+                    cutPath: 'M122 54 L178 54 L204 82 L224 342 L76 342 L96 82 Z',
+                    leftSleeve: 'M98 80 L54 228 L78 235 L106 132 Z',
+                    rightSleeve: 'M202 80 L246 228 L222 235 L194 132 Z',
+                    decor: `
+                        <path d="M57 215 L79 222" stroke="#7A2330" stroke-width="5" stroke-linecap="round"/>
+                        <path d="M243 215 L221 222" stroke="#7A2330" stroke-width="5" stroke-linecap="round"/>
+                        <circle cx="62" cy="218" r="2" fill="#C5A059"/>
+                        <circle cx="71" cy="221" r="2" fill="#C5A059"/>
+                        <circle cx="238" cy="218" r="2" fill="#C5A059"/>
+                        <circle cx="229" cy="221" r="2" fill="#C5A059"/>
+                        <path d="M116 105 Q106 215 94 338" stroke="#7A2330" stroke-width="2.5" stroke-dasharray="5 4" fill="none"/>
+                        <path d="M184 105 Q194 215 206 338" stroke="#7A2330" stroke-width="2.5" stroke-dasharray="5 4" fill="none"/>
+                    `
+                },
+                'najd-bisht': {
+                    bgTop: '#EDE4D7',
+                    bgBottom: '#D3C3AE',
+                    fabricMain: '#231F20',
+                    fabricShadow: '#141213',
+                    fabricHighlight: '#453D40',
+                    cutPath: 'M120 54 L180 54 L228 86 L222 342 L78 342 L72 86 Z',
+                    leftSleeve: 'M96 82 L48 222 L76 232 L104 132 Z',
+                    rightSleeve: 'M204 82 L252 222 L224 232 L196 132 Z',
+                    decor: `
+                        <path d="M122 54 L150 96 L178 54" stroke="#C5A059" stroke-width="1.8" fill="none" opacity="0.75"/>
+                        <path d="M84 120 C82 195, 81 270, 80 342" stroke="rgba(255,255,255,0.08)" stroke-width="2" fill="none"/>
+                        <path d="M216 120 C218 195, 219 270, 220 342" stroke="rgba(255,255,255,0.08)" stroke-width="2" fill="none"/>
+                    `
+                },
+                'daily-zipper': {
+                    bgTop: '#F1EAE0',
+                    bgBottom: '#D8CBB8',
+                    fabricMain: '#1A1819',
+                    fabricShadow: '#0E0D0E',
+                    fabricHighlight: '#383436',
+                    cutPath: 'M122 54 L178 54 L204 82 L200 342 L100 342 L96 82 Z',
+                    leftSleeve: 'M98 80 L56 226 L78 232 L106 132 Z',
+                    rightSleeve: 'M202 80 L244 226 L222 232 L194 132 Z',
+                    decor: `
+                        <line x1="150" y1="86" x2="150" y2="342" stroke="#C5A059" stroke-width="2" stroke-dasharray="4 3"/>
+                        <circle cx="150" cy="112" r="3.5" fill="#C5A059"/>
+                        <rect x="64" y="218" width="12" height="5" rx="2" fill="#C5A059" opacity="0.85"/>
+                        <rect x="224" y="218" width="12" height="5" rx="2" fill="#C5A059" opacity="0.85"/>
+                    `
+                }
+            };
+
+            const cfg = configs[variant] || configs['layl-cloche'];
+
+            return `
+                <svg viewBox="0 0 300 370" class="w-full h-full object-cover select-none" role="img" aria-label="${variant}">
+                    <defs>
+                        <linearGradient id="grad-${variant}" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="${cfg.bgTop}"/>
+                            <stop offset="100%" stop-color="${cfg.bgBottom}"/>
+                        </linearGradient>
+                        <linearGradient id="fabric-${variant}" x1="0" y1="0" x2="1" y2="0.4">
+                            <stop offset="0%" stop-color="${cfg.fabricHighlight}"/>
+                            <stop offset="45%" stop-color="${cfg.fabricMain}"/>
+                            <stop offset="100%" stop-color="${cfg.fabricShadow}"/>
+                        </linearGradient>
+                    </defs>
+
+                    <rect width="300" height="370" fill="url(#grad-${variant})"/>
+                    <path d="M55 370 L55 125 A95 95 0 0 1 245 125 L245 370 Z" fill="rgba(255,255,255,0.34)"/>
+                    <ellipse cx="150" cy="346" rx="82" ry="9" fill="rgba(24,22,23,0.16)"/>
+
+                    <path d="M126 50 C96 62, 82 125, 88 205 L106 202 C100 130, 112 76, 134 62 Z" fill="${cfg.fabricShadow}" opacity="0.9"/>
+                    <path d="M174 50 C204 62, 218 125, 212 205 L194 202 C200 130, 188 76, 166 62 Z" fill="${cfg.fabricShadow}" opacity="0.9"/>
+
+                    <path d="${cfg.cutPath}" fill="url(#fabric-${variant})"/>
+                    <path d="${cfg.leftSleeve}" fill="url(#fabric-${variant})"/>
+                    <path d="${cfg.rightSleeve}" fill="url(#fabric-${variant})"/>
+                    <path d="M133 54 L150 92 L167 54 Z" fill="${cfg.fabricShadow}"/>
+                    ${cfg.decor}
+                </svg>
+            `;
+        }
+
+        function renderReadyProducts() {
+            const grid = document.getElementById('ready-products-grid');
+            if (!grid) return;
+
+            grid.innerHTML = readyProducts.map(prod => `
+                <article class="bg-cream-50 rounded-3xl overflow-hidden border border-cream-200 shadow-sm hover:shadow-xl transition flex flex-col">
+                    <div class="relative aspect-[3/4] bg-cream-100 overflow-hidden">
+                        ${getEditorialAbayaArt(prod.styleVariant)}
+                        <span class="absolute top-3 right-3 px-3 py-1 rounded-full bg-charcoal/85 text-gold text-[11px] font-bold backdrop-blur-sm">
+                            ${prod.fabric}
+                        </span>
+                        <span class="absolute bottom-3 left-3 px-3 py-1 rounded-full bg-burgundy text-white text-xs font-extrabold shadow">
+                            ${prod.price} ريال
+                        </span>
+                    </div>
+
+                    <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
+                        <div>
+                            <h3 class="font-extrabold text-base text-charcoal">${prod.name}</h3>
+                            <p class="text-xs text-charcoal-muted mt-1 leading-relaxed">${prod.desc}</p>
+                        </div>
+
+                        <div class="space-y-2.5 pt-2 border-t border-cream-200">
+                            <div class="flex items-center justify-between gap-2">
+                                <label for="size-${prod.id}" class="text-xs font-bold text-charcoal-muted">المقاس:</label>
+                                <select id="size-${prod.id}" class="flex-1 px-3 py-2 rounded-xl bg-white border border-cream-300 text-xs font-extrabold text-charcoal focus:outline-none focus:border-burgundy">
+                                    <option value="52">52</option>
+                                    <option value="54" selected>54</option>
+                                    <option value="56">56</option>
+                                    <option value="58">58</option>
+                                    <option value="60">60</option>
+                                </select>
+                            </div>
+                            <button type="button" onclick="addReadyToCart('${prod.id}')" class="w-full py-3 rounded-xl bg-charcoal hover:bg-burgundy text-white text-xs font-extrabold transition flex items-center justify-center gap-2 cursor-pointer">
+                                <i class="fa-solid fa-bag-shopping text-gold"></i>
+                                <span>أضف للسلة</span>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        // 2. حالة الاستوديو التفاعلي
+        let studioState = {
+            basePrice: 400,
+            color: { name: 'أسود ملكي', hex: '#181617' },
+            cut: { name: 'مستقيمة', price: 0 },
+            sleeve: { name: 'سادة', price: 0, type: 'plain' },
+            embroidery: { name: 'بدون تطريز', price: 0, type: 'none' },
+            matchingScarf: false
+        };
+
+        // 3. حالة السلة والدفع والحساب
+        let cart = [];
+        let discountPercent = 0;
+        let deliveryMethod = 'home';
+        let paymentMethod = 'card';
+        let pendingOrderData = null;
+        let customerOrders = [];
+
+        let currentUser = {
+            loggedIn: false,
+            name: '',
+            email: '',
+            phone: '',
+            measurements: { length: '', width: '', sleeve: '' }
+        };
+
+        let authMode = 'login';
+        let isSecurityVerified = true;
+
+        // =================================================================
+        // دوال استوديو التصميم التفاعلي
+        // =================================================================
+        function selectColor(name, hex, btnEl) {
+            studioState.color = { name, hex };
+            document.querySelectorAll('.color-btn').forEach(btn => {
+                btn.classList.remove('ring-2', 'ring-offset-2', 'ring-burgundy');
+            });
+            if (btnEl) btnEl.classList.add('ring-2', 'ring-offset-2', 'ring-burgundy');
+            updateStudioPreview();
+        }
+
+        function selectCut(name, price, btnEl) {
+            studioState.cut = { name, price };
+            document.querySelectorAll('.cut-btn').forEach(btn => {
+                btn.className = 'cut-btn border border-cream-300 bg-white p-3 rounded-xl text-sm font-bold text-center cursor-pointer';
+            });
+            if (btnEl) btnEl.className = 'cut-btn border-2 border-burgundy bg-burgundy/5 p-3 rounded-xl text-sm font-bold text-center cursor-pointer';
+            updateStudioPreview();
+        }
+
+        function selectSleeve(name, price, type, btnEl) {
+            studioState.sleeve = { name, price, type };
+            document.querySelectorAll('.sleeve-btn').forEach(btn => {
+                btn.className = 'sleeve-btn border border-cream-300 bg-white p-3 rounded-xl text-sm font-bold text-center cursor-pointer';
+            });
+            if (btnEl) btnEl.className = 'sleeve-btn border-2 border-burgundy bg-burgundy/5 p-3 rounded-xl text-sm font-bold text-center cursor-pointer';
+            updateStudioPreview();
+        }
+
+        function selectEmbroidery(name, price, type, btnEl) {
+            studioState.embroidery = { name, price, type };
+            document.querySelectorAll('.emb-btn').forEach(btn => {
+                btn.className = 'emb-btn border border-cream-300 bg-white p-3 rounded-2xl text-right transition cursor-pointer';
+            });
+            if (btnEl) btnEl.className = 'emb-btn border-2 border-burgundy bg-burgundy/5 p-3 rounded-2xl text-right transition cursor-pointer';
+            updateStudioPreview();
+        }
+
+        function toggleMatchingScarf(checked) {
+            studioState.matchingScarf = Boolean(checked);
+            updateStudioPreview();
+        }
+
+        function resetStudio() {
+            studioState = {
+                basePrice: 400,
+                color: { name: 'أسود ملكي', hex: '#181617' },
+                cut: { name: 'مستقيمة', price: 0 },
+                sleeve: { name: 'سادة', price: 0, type: 'plain' },
+                embroidery: { name: 'بدون تطريز', price: 0, type: 'none' },
+                matchingScarf: false
+            };
+
+            const scarfCheckbox = document.getElementById('matching-scarf-checkbox');
+            if (scarfCheckbox) scarfCheckbox.checked = false;
+
+            const firstColor = document.querySelector('#color-options .color-btn');
+            const firstCut = document.querySelector('#cut-options .cut-btn');
+            const firstSleeve = document.querySelector('#sleeve-options .sleeve-btn');
+            const firstEmb = document.querySelector('#embroidery-options .emb-btn');
+
+            if (firstColor) selectColor('أسود ملكي', '#181617', firstColor);
+            if (firstCut) selectCut('مستقيمة', 0, firstCut);
+            if (firstSleeve) selectSleeve('سادة', 0, 'plain', firstSleeve);
+            if (firstEmb) selectEmbroidery('بدون تطريز', 0, 'none', firstEmb);
+            updateStudioPreview();
+            showToast('تمت إعادة ضبط الاستوديو إلى الإعدادات الافتراضية', 'info');
+        }
+
+        function updateStudioPreview() {
+            const bodyEl = document.getElementById('svg-body');
+            const leftSleeveEl = document.getElementById('svg-sleeve-left');
+            const rightSleeveEl = document.getElementById('svg-sleeve-right');
+            const scarfEl = document.getElementById('svg-scarf');
+            const embLayer = document.getElementById('svg-embroidery');
+
+            const cutPaths = {
+                'مستقيمة': 'M122 52 L178 52 L205 82 L195 335 L105 335 L95 82 Z',
+                'نص كلوش': 'M122 52 L178 52 L205 82 L222 335 L78 335 L95 82 Z',
+                'كلوش': 'M122 52 L178 52 L205 82 L242 335 L58 335 L95 82 Z',
+                'بشت': 'M120 52 L180 52 L228 84 L222 335 L78 335 L72 84 Z'
+            };
+
+            if (bodyEl) {
+                bodyEl.setAttribute('d', cutPaths[studioState.cut.name] || cutPaths['مستقيمة']);
+                bodyEl.setAttribute('fill', studioState.color.hex);
+            }
+
+            const sleevePaths = {
+                'plain': {
+                    left: 'M98 80 L55 225 L78 232 L106 130 Z',
+                    right: 'M202 80 L245 225 L222 232 L194 130 Z'
+                },
+                'embroidered': {
+                    left: 'M98 80 L48 230 L80 238 L106 130 Z',
+                    right: 'M202 80 L252 230 L220 238 L194 130 Z'
+                },
+                'pleated': {
+                    left: 'M98 80 L52 226 L82 234 L106 130 Z',
+                    right: 'M202 80 L248 226 L218 234 L194 130 Z'
+                },
+                'cuff-buttons': {
+                    left: 'M98 80 L58 222 L76 228 L106 130 Z',
+                    right: 'M202 80 L242 222 L224 228 L194 130 Z'
+                }
+            };
+
+            const sPath = sleevePaths[studioState.sleeve.type] || sleevePaths.plain;
+            if (leftSleeveEl) {
+                leftSleeveEl.setAttribute('d', sPath.left);
+                leftSleeveEl.setAttribute('fill', studioState.color.hex);
+            }
+            if (rightSleeveEl) {
+                rightSleeveEl.setAttribute('d', sPath.right);
+                rightSleeveEl.setAttribute('fill', studioState.color.hex);
+            }
+
+            if (scarfEl) {
+                scarfEl.classList.toggle('opacity-100', studioState.matchingScarf);
+                scarfEl.classList.toggle('opacity-0', !studioState.matchingScarf);
+                scarfEl.querySelectorAll('path').forEach(p => p.setAttribute('fill', studioState.color.hex));
+            }
+
+            if (embLayer) {
+                let decorSvg = '';
+                if (studioState.embroidery.type === 'burgundy-floral') {
+                    decorSvg = `
+                        <path d="M122 105 Q114 220 108 332" stroke="#9E2A3B" stroke-width="3" stroke-dasharray="6 4" fill="none"/>
+                        <path d="M178 105 Q186 220 192 332" stroke="#9E2A3B" stroke-width="3" stroke-dasharray="6 4" fill="none"/>
+                    `;
+                } else if (studioState.embroidery.type === 'gold-floral') {
+                    decorSvg = `
+                        <path d="M122 105 Q114 220 108 332" stroke="#D4A373" stroke-width="3" stroke-dasharray="6 4" fill="none"/>
+                        <path d="M178 105 Q186 220 192 332" stroke="#D4A373" stroke-width="3" stroke-dasharray="6 4" fill="none"/>
+                    `;
+                } else if (studioState.embroidery.type === 'beads') {
+                    decorSvg = `
+                        <circle cx="116" cy="145" r="2.5" fill="#DFC084"/>
+                        <circle cx="113" cy="185" r="2.5" fill="#DFC084"/>
+                        <circle cx="110" cy="225" r="2.5" fill="#DFC084"/>
+                        <circle cx="184" cy="145" r="2.5" fill="#DFC084"/>
+                        <circle cx="187" cy="185" r="2.5" fill="#DFC084"/>
+                        <circle cx="190" cy="225" r="2.5" fill="#DFC084"/>
+                    `;
+                }
+
+                if (studioState.sleeve.type === 'embroidered') {
+                    decorSvg += `
+                        <line x1="51" y1="224" x2="79" y2="232" stroke="#C5A059" stroke-width="4"/>
+                        <line x1="249" y1="224" x2="221" y2="232" stroke="#C5A059" stroke-width="4"/>
+                    `;
+                } else if (studioState.sleeve.type === 'cuff-buttons') {
+                    decorSvg += `
+                        <circle cx="64" cy="220" r="2.5" fill="#DFC084"/>
+                        <circle cx="71" cy="223" r="2.5" fill="#DFC084"/>
+                        <circle cx="236" cy="220" r="2.5" fill="#DFC084"/>
+                        <circle cx="229" cy="223" r="2.5" fill="#DFC084"/>
+                    `;
+                }
+
+                embLayer.innerHTML = decorSvg;
+            }
+
+            const scarfPrice = studioState.matchingScarf ? 40 : 0;
+            const totalPrice = studioState.basePrice + studioState.cut.price + studioState.sleeve.price + studioState.embroidery.price + scarfPrice;
+
+            document.getElementById('preview-color').textContent = studioState.color.name;
+            document.getElementById('preview-cut').textContent = studioState.cut.name;
+            document.getElementById('preview-sleeve').textContent = studioState.sleeve.name;
+            document.getElementById('preview-emb').textContent = studioState.embroidery.name;
+            document.getElementById('studio-price').textContent = totalPrice;
+        }
+
+        function addCustomAbayaToCart() {
+            const lengthVal = document.getElementById('custom-length').value || '54';
+            const widthVal = document.getElementById('custom-width').value || '22';
+            const sleeveVal = document.getElementById('custom-sleeve-len').value || '27';
+            const scarfPrice = studioState.matchingScarf ? 40 : 0;
+            const totalPrice = studioState.basePrice + studioState.cut.price + studioState.sleeve.price + studioState.embroidery.price + scarfPrice;
+
+            const details = [
+                `لون: ${studioState.color.name}`,
+                `قصة: ${studioState.cut.name}`,
+                `أكمام: ${studioState.sleeve.name}`,
+                `تطريز: ${studioState.embroidery.name}`,
+                studioState.matchingScarf ? 'طرحة مطابقة (+40)' : null,
+                `مقاس: ${lengthVal}×${widthVal}×${sleeveVal}`
+            ].filter(Boolean).join(' | ');
+
+            cart.push({
+                id: 'custom-' + Date.now(),
+                name: 'عباية تفصيل خاص (DYA)',
+                meta: details,
+                price: totalPrice,
+                qty: 1
+            });
+
+            updateCartUI();
+            toggleCart(true);
+            showToast('تمت إضافة عبايتكِ المخصصة إلى السلة!');
+        }
+
+        function addReadyToCart(productId) {
+            const prod = readyProducts.find(p => p.id === productId);
+            if (!prod) return;
+
+            const sizeSelect = document.getElementById(`size-${productId}`);
+            const chosenSize = sizeSelect ? sizeSelect.value : '54';
+
+            const existing = cart.find(item => item.id === `${prod.id}-s${chosenSize}`);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                cart.push({
+                    id: `${prod.id}-s${chosenSize}`,
+                    name: prod.name,
+                    meta: `${prod.fabric} | مقاس ${chosenSize}`,
+                    price: prod.price,
+                    qty: 1
+                });
+            }
+
+            updateCartUI();
+            toggleCart(true);
+            showToast(`تمت إضافة "${prod.name}" (مقاس ${chosenSize}) إلى السلة!`);
+        }
+
+        function addGiftBoxToCart() {
+            const recipientInput = document.getElementById('gift-recipient-name');
+            const messageInput = document.getElementById('gift-card-message');
+            const recipient = recipientInput ? recipientInput.value.trim() : '';
+            const msg = messageInput ? messageInput.value.trim() : '';
+
+            const metaParts = ['تغليف فاخر مقاوم للظروف المناخية'];
+            if (recipient) metaParts.push(`طباعة داخل الصندوق: ${recipient}`);
+            if (msg) metaParts.push(`رسالة: "${msg}"`);
+
+            cart.push({
+                id: 'gift-' + Date.now(),
+                name: 'باقة إهداء DYA الفاخرة',
+                meta: metaParts.join(' • '),
+                price: 45,
+                qty: 1
+            });
+
+            updateCartUI();
+            toggleCart(true);
+            showToast('تمت إضافة باقة الإهداء الفاخرة إلى السلة!');
+        }
+
+        // =================================================================
+        // السلة والتوصيل والدفع والفاتورة
+        // =================================================================
+        function toggleCart(open) {
+            const drawer = document.getElementById('cart-drawer');
+            if (!drawer) return;
+            drawer.classList.toggle('hidden', !open);
+        }
+
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            updateCartUI();
+        }
+
+        function changeCartQty(index, delta) {
+            if (!cart[index]) return;
+            cart[index].qty += delta;
+            if (cart[index].qty <= 0) {
+                cart.splice(index, 1);
+            }
+            updateCartUI();
+        }
+
+        function applyPromoCode() {
+            const input = document.getElementById('promo-code-input');
+            const code = input ? input.value.trim().toUpperCase() : '';
+            if (code === 'DYA10' || code === 'WELCOME') {
+                discountPercent = 10;
+                updateCartUI();
+                showToast(`تم تطبيق كود الخصم (${code}) بخصم 10%!`);
+            } else if (!code) {
+                discountPercent = 0;
+                updateCartUI();
+                showToast('يرجى إدخال كود خصم صالح (مثال: DYA10)', 'info');
+            } else {
+                discountPercent = 0;
+                updateCartUI();
+                showToast('الكود غير صحيح؛ جربي كود DYA10', 'info');
+            }
+        }
+
+        function setDeliveryMethod(method) {
+            deliveryMethod = method;
+            const homeBtn = document.getElementById('del-home-btn');
+            const pickupBtn = document.getElementById('del-pickup-btn');
+            const addressBox = document.getElementById('delivery-address-fields');
+
+            if (method === 'home') {
+                homeBtn.className = 'p-2.5 rounded-xl border-2 border-burgundy bg-white text-xs font-bold text-right cursor-pointer';
+                pickupBtn.className = 'p-2.5 rounded-xl border border-cream-300 bg-white text-xs font-bold text-right cursor-pointer';
+                if (addressBox) addressBox.classList.remove('hidden');
+            } else {
+                pickupBtn.className = 'p-2.5 rounded-xl border-2 border-burgundy bg-white text-xs font-bold text-right cursor-pointer';
+                homeBtn.className = 'p-2.5 rounded-xl border border-cream-300 bg-white text-xs font-bold text-right cursor-pointer';
+                if (addressBox) addressBox.classList.add('hidden');
+            }
+            updateCartUI();
+        }
+
+        function setPaymentMethod(method) {
+            paymentMethod = method;
+            const cardBtn = document.getElementById('pay-card-btn');
+            const appleBtn = document.getElementById('pay-apple-btn');
+            const instBtn = document.getElementById('pay-installment-btn');
+
+            [cardBtn, appleBtn, instBtn].forEach(btn => {
+                if (btn) btn.className = 'p-2.5 rounded-xl border border-cream-300 bg-white text-charcoal cursor-pointer';
+            });
+
+            if (method === 'card' && cardBtn) {
+                cardBtn.className = 'p-2.5 rounded-xl border-2 border-burgundy bg-white text-charcoal cursor-pointer';
+            } else if (method === 'apple' && appleBtn) {
+                appleBtn.className = 'p-2.5 rounded-xl border-2 border-burgundy bg-white text-charcoal cursor-pointer';
+            } else if (method === 'installment' && instBtn) {
+                instBtn.className = 'p-2.5 rounded-xl border-2 border-burgundy bg-white text-charcoal cursor-pointer';
+            }
+
+            document.getElementById('card-payment-box').classList.toggle('hidden', method !== 'card');
+            document.getElementById('apple-payment-box').classList.toggle('hidden', method !== 'apple');
+            document.getElementById('installment-payment-box').classList.toggle('hidden', method !== 'installment');
+            updateInstallmentSchedule();
+        }
+
+        function updateInstallmentSchedule() {
+            const listEl = document.getElementById('installment-schedule-list');
+            if (!listEl) return;
+            const totalText = document.getElementById('cart-total').textContent || '0 ريال';
+            const totalNum = parseFloat(totalText) || 0;
+            const perInstallment = (totalNum / 4).toFixed(2);
+            const labels = ['الدفعة 1 (اليوم)', 'الدفعة 2 (بعد شهر)', 'الدفعة 3 (بعد شهرين)', 'الدفعة 4 (بعد 3 أشهر)'];
+
+            listEl.innerHTML = labels.map(lbl => `
+                <div class="p-2 rounded-xl bg-cream-50 border border-cream-200 flex items-center justify-between">
+                    <span class="text-charcoal-muted">${lbl}</span>
+                    <strong class="text-charcoal">${perInstallment} ر.س</strong>
+                </div>
+            `).join('');
+        }
+
+        function formatCardNumberInput(input) {
+            const digits = input.value.replace(/\D/g, '').slice(0, 16);
+            const grouped = digits.match(/.{1,4}/g);
+            input.value = grouped ? grouped.join(' ') : '';
+        }
+
+        function formatCardExpiryInput(input) {
+            const digits = input.value.replace(/\D/g, '').slice(0, 4);
+            if (digits.length > 2) {
+                input.value = `${digits.slice(0, 2)}/${digits.slice(2)}`;
+            } else {
+                input.value = digits;
+            }
+        }
+
+        function flipBankCard(flipped) {
+            const flipper = document.getElementById('bank-card-flipper');
+            if (flipper) flipper.classList.toggle('is-flipped', Boolean(flipped));
+        }
+
+        function updateBankCardPreview() {
+            const holderInput = document.getElementById('card-holder-input');
+            const numberInput = document.getElementById('card-number-input');
+            const expiryInput = document.getElementById('card-expiry-input');
+            const cvvInput = document.getElementById('card-cvv-input');
+
+            const holderPreview = document.getElementById('card-preview-holder');
+            const numberPreview = document.getElementById('card-preview-number');
+            const expiryPreview = document.getElementById('card-preview-expiry');
+            const cvvPreview = document.getElementById('card-preview-cvv');
+            const brandBadge = document.getElementById('card-brand-badge');
+
+            const rawNum = numberInput ? numberInput.value.replace(/\D/g, '') : '';
+            if (numberPreview) {
+                numberPreview.textContent = numberInput && numberInput.value.trim()
+                    ? numberInput.value
+                    : '•••• •••• •••• ••••';
+            }
+
+            if (holderPreview) {
+                holderPreview.textContent = holderInput && holderInput.value.trim()
+                    ? holderInput.value.trim().toUpperCase()
+                    : 'CARD HOLDER';
+            }
+
+            if (expiryPreview) {
+                expiryPreview.textContent = expiryInput && expiryInput.value.trim()
+                    ? expiryInput.value.trim()
+                    : 'MM/YY';
+            }
+
+            if (cvvPreview) {
+                cvvPreview.textContent = cvvInput && cvvInput.value.trim()
+                    ? cvvInput.value.trim()
+                    : '•••';
+            }
+
+            if (brandBadge) {
+                if (rawNum.startsWith('4')) {
+                    brandBadge.textContent = 'VISA';
+                } else if (rawNum.startsWith('51') || rawNum.startsWith('52') || rawNum.startsWith('53') || rawNum.startsWith('54') || rawNum.startsWith('55')) {
+                    brandBadge.textContent = 'MasterCard';
+                } else {
+                    brandBadge.textContent = 'MADA • مدى';
+                }
+            }
+        }
+
+        function proceedToCheckout() {
+            if (cart.length === 0) {
+                showToast('السلة فارغة؛ أضيفي عباية أو باقة إهداء أولاً', 'info');
+                return;
+            }
+            document.getElementById('checkout-panel').classList.remove('hidden');
+            document.getElementById('cart-step-1-actions').classList.add('hidden');
+            document.getElementById('cart-step-2-actions').classList.remove('hidden');
+            updateInstallmentSchedule();
+        }
+
+        function backToCartSummary() {
+            document.getElementById('checkout-panel').classList.add('hidden');
+            document.getElementById('cart-step-2-actions').classList.add('hidden');
+            document.getElementById('cart-step-1-actions').classList.remove('hidden');
+        }
+
+        function confirmOrderAndPay() {
+            if (cart.length === 0) return;
+
+            if (deliveryMethod === 'home') {
+                const phone = document.getElementById('checkout-phone').value.trim();
+                const address = document.getElementById('checkout-address').value.trim();
+                if (!phone || !address) {
+                    showToast('يرجى إدخال رقم الجوال والعنوان لإتمام التوصيل للمنزل', 'info');
+                    return;
+                }
+            }
+
+            if (paymentMethod === 'card') {
+                const holder = document.getElementById('card-holder-input').value.trim();
+                const numDigits = document.getElementById('card-number-input').value.replace(/\D/g, '');
+                const expiry = document.getElementById('card-expiry-input').value.trim();
+                const cvv = document.getElementById('card-cvv-input').value.trim();
+
+                if (!holder || numDigits.length < 15 || !expiry || cvv.length < 3) {
+                    showToast('يرجى تعبئة بيانات البطاقة البنكية كاملة (الاسم، الرقم، الانتهاء، CVV)', 'info');
+                    return;
+                }
+            }
+
+            const subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+            const discountAmount = Math.round(subtotal * (discountPercent / 100));
+            const deliveryFee = deliveryMethod === 'pickup' ? 0 : (subtotal - discountAmount >= 500 ? 0 : 25);
+            const total = subtotal - discountAmount + deliveryFee;
+            const city = document.getElementById('checkout-city').value;
+
+            pendingOrderData = {
+                id: '#DYA-' + Math.floor(1000 + Math.random() * 9000),
+                date: new Date().toLocaleDateString('ar-SA'),
+                items: cart.map(i => ({ ...i })),
+                subtotal,
+                discountAmount,
+                deliveryFee,
+                total,
+                deliveryInfo: deliveryMethod === 'pickup' ? 'استلام من المتجر (مجاناً)' : `توصيل للمنزل — ${city}`,
+                paymentInfo: paymentMethod === 'card' ? 'بطاقة / مدى' : (paymentMethod === 'apple' ? 'Apple Pay' : 'تمارا / تابي (4 دفعات)')
+            };
+
+            if (paymentMethod === 'card') {
+                openModal('otp-modal');
+            } else {
+                finalizeOrderRecord();
+            }
+        }
+
+        function verifyOtpAndCompleteOrder() {
+            const otpVal = document.getElementById('otp-code-input').value.trim();
+            if (otpVal.length < 4) {
+                showToast('يرجى إدخال رمز التحقق المكون من 4 أرقام', 'info');
+                return;
+            }
+            closeModal('otp-modal');
+            finalizeOrderRecord();
+        }
+
+        function finalizeOrderRecord() {
+            if (!pendingOrderData) return;
+
+            const orderRecord = {
+                ...pendingOrderData,
+                customerName: currentUser.loggedIn && currentUser.name ? currentUser.name : 'عميلة DYA'
+            };
+
+            customerOrders.unshift(orderRecord);
+            persistAccountSession();
+            renderCustomerOrders();
+
+            document.getElementById('inv-order-id').textContent = orderRecord.id;
+            document.getElementById('inv-order-date').textContent = orderRecord.date;
+            document.getElementById('inv-customer-name').textContent = orderRecord.customerName;
+            document.getElementById('inv-delivery-info').textContent = orderRecord.deliveryInfo;
+            document.getElementById('inv-payment-info').textContent = orderRecord.paymentInfo;
+            document.getElementById('inv-items-list').innerHTML = orderRecord.items.map(item => `
+                <div class="py-2 flex items-center justify-between gap-2">
+                    <div>
+                        <div class="font-bold text-charcoal">${item.name} × ${item.qty}</div>
+                        <div class="text-[11px] text-charcoal-muted">${item.meta || ''}</div>
+                    </div>
+                    <span class="font-bold text-charcoal">${item.price * item.qty} ريال</span>
+                </div>
+            `).join('');
+            document.getElementById('inv-subtotal').textContent = `${orderRecord.subtotal} ريال`;
+            document.getElementById('inv-discount').textContent = `- ${orderRecord.discountAmount} ريال`;
+            document.getElementById('inv-delivery').textContent = orderRecord.deliveryFee === 0 ? 'مجاناً' : `${orderRecord.deliveryFee} ريال`;
+            document.getElementById('inv-total').textContent = `${orderRecord.total} ريال`;
+
+            cart = [];
+            discountPercent = 0;
+            pendingOrderData = null;
+            backToCartSummary();
+            updateCartUI();
+            toggleCart(false);
+            openModal('invoice-modal');
+            showToast('تم تأكيد طلبكِ وإصدار الفاتورة بنجاح!');
+        }
+
+        function updateCartUI() {
+            const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+            const badge = document.getElementById('cart-badge');
+            const titleCount = document.getElementById('cart-count-title');
+            const container = document.getElementById('cart-items-container');
+
+            if (badge) badge.textContent = totalQty;
+            if (titleCount) titleCount.textContent = totalQty;
+
+            if (container) {
+                if (cart.length === 0) {
+                    container.innerHTML = `
+                        <div class="text-center py-14 space-y-3 text-charcoal-muted">
+                            <i class="fa-solid fa-bag-shopping text-4xl text-cream-300"></i>
+                            <p class="font-bold text-sm text-charcoal">سلتكِ فارغة حالياً</p>
+                            <p class="text-xs">صممي عبايتكِ في الاستوديو أو اختاري من العبايات المقترحة.</p>
+                        </div>
+                    `;
+                } else {
+                    container.innerHTML = cart.map((item, idx) => `
+                        <div class="bg-white rounded-2xl p-4 border border-cream-200 shadow-sm space-y-2">
+                            <div class="flex items-start justify-between gap-2">
+                                <div>
+                                    <h4 class="font-extrabold text-sm text-charcoal">${item.name}</h4>
+                                    ${item.meta ? `<p class="text-[11px] text-charcoal-muted mt-0.5">${item.meta}</p>` : ''}
+                                </div>
+                                <button type="button" onclick="removeFromCart(${idx})" class="text-charcoal-muted hover:text-burgundy text-xs cursor-pointer" title="حذف">
+                                    <i class="fa-regular fa-trash-can"></i>
+                                </button>
+                            </div>
+                            <div class="flex items-center justify-between pt-2 border-t border-cream-100">
+                                <div class="flex items-center gap-2 bg-cream-100 rounded-xl px-2 py-1">
+                                    <button type="button" onclick="changeCartQty(${idx}, -1)" class="w-5 h-5 rounded-lg bg-white text-charcoal font-bold text-xs cursor-pointer">-</button>
+                                    <span class="text-xs font-extrabold px-1">${item.qty}</span>
+                                    <button type="button" onclick="changeCartQty(${idx}, 1)" class="w-5 h-5 rounded-lg bg-white text-charcoal font-bold text-xs cursor-pointer">+</button>
+                                </div>
+                                <span class="font-extrabold text-sm text-burgundy">${item.price * item.qty} ريال</span>
+                            </div>
+                        </div>
+                    `).join('');
+                }
+            }
+
+            const subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+            const discountAmount = Math.round(subtotal * (discountPercent / 100));
+            const deliveryFee = cart.length === 0 ? 0 : (deliveryMethod === 'pickup' ? 0 : (subtotal - discountAmount >= 500 ? 0 : 25));
+            const total = Math.max(0, subtotal - discountAmount + deliveryFee);
+
+            document.getElementById('cart-subtotal').textContent = `${subtotal} ريال`;
+            document.getElementById('cart-discount').textContent = `- ${discountAmount} ريال`;
+            document.getElementById('cart-delivery-fee').textContent = deliveryFee === 0 ? 'مجاناً' : `${deliveryFee} ريال`;
+            document.getElementById('cart-total').textContent = `${total} ريال`;
+            updateInstallmentSchedule();
+        }
+
+        function renderCustomerOrders() {
+            const countEl = document.getElementById('acc-orders-count');
+            const listEl = document.getElementById('account-orders-list');
+            const dotEl = document.getElementById('nav-orders-dot');
+
+            if (countEl) countEl.textContent = customerOrders.length;
+            if (dotEl) dotEl.classList.toggle('hidden', customerOrders.length === 0);
+            if (!listEl) return;
+
+            if (customerOrders.length === 0) {
+                listEl.innerHTML = `
+                    <div class="p-6 rounded-2xl bg-cream-50 border border-cream-200 text-center text-xs text-charcoal-muted">
+                        لا توجد طلبات سابقة مسجلة في حسابكِ حالياً.
+                    </div>
+                `;
+                return;
+            }
+
+            listEl.innerHTML = customerOrders.map(ord => `
+                <div class="p-4 rounded-2xl bg-cream-50 border border-cream-200 space-y-2 text-xs">
+                    <div class="flex items-center justify-between">
+                        <strong class="text-burgundy font-extrabold">${ord.id}</strong>
+                        <span class="text-charcoal-muted">${ord.date}</span>
+                    </div>
+                    <div class="text-charcoal font-bold">${ord.deliveryInfo} • ${ord.paymentInfo}</div>
+                    <div class="flex items-center justify-between pt-1 border-t border-cream-200">
+                        <span class="text-emerald-700 font-bold">قابل للتعديل خلال 12 ساعة قبل القص</span>
+                        <strong class="text-charcoal">${ord.total} ريال</strong>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // =================================================================
+        // التحكم بالحساب وتسجيل الدخول وإنشاء الحساب
+        // =================================================================
+        function toggleAccountDropdown(event) {
+            if (event) event.stopPropagation();
+
+            const guestMenu = document.getElementById('account-guest-dropdown');
+            const memberMenu = document.getElementById('account-member-dropdown');
+            const btn = document.getElementById('nav-account-btn');
+            const chevron = document.getElementById('account-dropdown-chevron');
+
+            const targetMenu = currentUser.loggedIn ? memberMenu : guestMenu;
+            const otherMenu = currentUser.loggedIn ? guestMenu : memberMenu;
+            if (otherMenu) otherMenu.classList.add('hidden');
+            if (!targetMenu) return;
+
+            const willOpen = targetMenu.classList.contains('hidden');
+            targetMenu.classList.toggle('hidden', !willOpen);
+            if (btn) btn.setAttribute('aria-expanded', String(willOpen));
+            if (chevron) chevron.classList.toggle('rotate-180', willOpen);
+        }
+
+        function closeAccountDropdown() {
+            const guestMenu = document.getElementById('account-guest-dropdown');
+            const memberMenu = document.getElementById('account-member-dropdown');
+            const btn = document.getElementById('nav-account-btn');
+            const chevron = document.getElementById('account-dropdown-chevron');
+
+            if (guestMenu) guestMenu.classList.add('hidden');
+            if (memberMenu) memberMenu.classList.add('hidden');
+            if (btn) btn.setAttribute('aria-expanded', 'false');
+            if (chevron) chevron.classList.remove('rotate-180');
+        }
+
+        function setAuthMode(mode) {
+            authMode = mode === 'register' ? 'register' : 'login';
+            const isRegister = authMode === 'register';
+
+            const loginTab = document.getElementById('auth-mode-login');
+            const registerTab = document.getElementById('auth-mode-register');
+            const titleEl = document.getElementById('auth-heading-title');
+            const subtitleEl = document.getElementById('auth-heading-subtitle');
+            const dividerEl = document.getElementById('auth-divider-label');
+            const nameWrap = document.getElementById('register-name-wrapper');
+            const nameInput = document.getElementById('login-name');
+            const phoneWrap = document.getElementById('register-phone-wrapper');
+            const policyNote = document.getElementById('password-policy-note');
+            const whatsappWrap = document.getElementById('register-whatsapp-wrapper');
+            const submitText = document.getElementById('auth-submit-text');
+            const submitIcon = document.getElementById('auth-submit-icon');
+            const switchPrompt = document.getElementById('auth-switch-prompt');
+
+            if (loginTab && registerTab) {
+                if (isRegister) {
+                    registerTab.className = 'py-2.5 rounded-xl bg-[#4A0E17] text-white shadow-sm transition cursor-pointer';
+                    loginTab.className = 'py-2.5 rounded-xl text-charcoal hover:text-[#4A0E17] transition cursor-pointer';
+                } else {
+                    loginTab.className = 'py-2.5 rounded-xl bg-[#4A0E17] text-white shadow-sm transition cursor-pointer';
+                    registerTab.className = 'py-2.5 rounded-xl text-charcoal hover:text-[#4A0E17] transition cursor-pointer';
+                }
+            }
+
+            if (titleEl) titleEl.textContent = isRegister ? 'إنشاء حساب' : 'تسجيل الدخول';
+            if (subtitleEl) {
+                subtitleEl.textContent = isRegister
+                    ? 'أنشئي حسابكِ في DYA خلال ثوانٍ واحفظي مقاساتكِ وتفضيلاتكِ'
+                    : 'أهلاً بكِ في DYA — سجلي دخولكِ لمتابعة مقاساتكِ وطلباتكِ';
+            }
+            if (dividerEl) dividerEl.textContent = isRegister ? 'أو عبر البريد الإلكتروني' : 'أو عبر البريد الإلكتروني وكلمة المرور';
+
+            if (nameWrap) nameWrap.classList.toggle('hidden', !isRegister);
+            if (nameInput) nameInput.required = isRegister;
+            if (phoneWrap) phoneWrap.classList.toggle('hidden', !isRegister);
+            if (policyNote) policyNote.classList.toggle('hidden', !isRegister);
+            if (whatsappWrap) whatsappWrap.classList.toggle('hidden', !isRegister);
+
+            if (submitText) submitText.textContent = isRegister ? 'إنشاء حساب' : 'تسجيل الدخول';
+            if (submitIcon) submitIcon.className = isRegister ? 'fa-solid fa-user-plus text-[#D4A373]' : 'fa-solid fa-arrow-right-to-bracket text-[#D4A373]';
+
+            if (switchPrompt) {
+                switchPrompt.innerHTML = isRegister
+                    ? 'لديكِ حساب بالفعل؟ <button type="button" onclick="setAuthMode(\'login\')" class="text-[#4A0E17] font-extrabold hover:underline cursor-pointer">تسجيل الدخول</button>'
+                    : 'ليس لديكِ حساب؟ <button type="button" onclick="setAuthMode(\'register\')" class="text-[#4A0E17] font-extrabold hover:underline cursor-pointer">إنشاء حساب</button>';
+            }
+        }
+
+        function openAuthPortal(mode = 'login') {
+            closeAccountDropdown();
+            setAuthMode(mode);
+            openModal('account-modal');
+            syncAccountUI();
+        }
+
+        function openAccountDashboard(defaultTab = 'profile') {
+            closeAccountDropdown();
+            openModal('account-modal');
+            syncAccountUI();
+            if (currentUser.loggedIn) {
+                switchAccountTab(defaultTab);
+            }
+        }
+
+        function continueAsGuest() {
+            closeAccountDropdown();
+            closeModal('account-modal');
+        }
+
+        function toggleSecurityCheck() {
+            isSecurityVerified = !isSecurityVerified;
+            const box = document.getElementById('security-check-box');
+            const icon = document.getElementById('security-check-icon');
+            const label = document.getElementById('security-check-label');
+
+            if (isSecurityVerified) {
+                if (box) box.className = 'w-6 h-6 rounded-lg bg-emerald-600 text-white flex items-center justify-center text-xs shadow-sm transition';
+                if (icon) icon.className = 'fa-solid fa-check';
+                if (label) label.textContent = 'تحقق الأمان — تم التحقق بنجاح ✓';
+            } else {
+                if (box) box.className = 'w-6 h-6 rounded-lg bg-cream-100 border-2 border-cream-300 text-transparent flex items-center justify-center text-xs transition';
+                if (icon) icon.className = 'fa-solid fa-check';
+                if (label) label.textContent = 'اضغطي لتأكيد تحقق الأمان';
+            }
+        }
+
+        function switchAccountTab(tab) {
+            const tabProfile = document.getElementById('acc-tab-profile');
+            const tabOrders = document.getElementById('acc-tab-orders');
+            const contentProfile = document.getElementById('acc-content-profile');
+            const contentOrders = document.getElementById('acc-content-orders');
+
+            if (tab === 'profile') {
+                tabProfile.classList.add('bg-[#4A0E17]', 'text-white');
+                tabProfile.classList.remove('text-charcoal-muted');
+                tabOrders.classList.remove('bg-[#4A0E17]', 'text-white');
+                tabOrders.classList.add('text-charcoal-muted');
+                contentProfile.classList.remove('hidden');
+                contentOrders.classList.add('hidden');
+            } else {
+                tabOrders.classList.add('bg-[#4A0E17]', 'text-white');
+                tabOrders.classList.remove('text-charcoal-muted');
+                tabProfile.classList.remove('bg-[#4A0E17]', 'text-white');
+                tabProfile.classList.add('text-charcoal-muted');
+                contentOrders.classList.remove('hidden');
+                contentProfile.classList.add('hidden');
+                renderCustomerOrders();
+            }
+        }
+
+        function syncAccountUI() {
+            const loginView = document.getElementById('account-login-view');
+            const profileView = document.getElementById('accDashboardView');
+            const navUserName = document.getElementById('nav-user-name');
+            const dropName = document.getElementById('dropdown-user-name');
+            const dropEmail = document.getElementById('dropdown-user-email');
+
+            if (currentUser.loggedIn) {
+                if (loginView) loginView.classList.add('hidden');
+                if (profileView) profileView.classList.remove('hidden');
+                if (navUserName) navUserName.textContent = currentUser.name;
+                if (dropName) dropName.textContent = currentUser.name;
+                if (dropEmail) dropEmail.textContent = currentUser.email;
+                document.getElementById('profile-display-name').textContent = currentUser.name;
+                document.getElementById('profile-display-email').textContent = currentUser.email;
+                document.getElementById('acc-length').value = currentUser.measurements.length || '';
+                document.getElementById('acc-width').value = currentUser.measurements.width || '';
+                document.getElementById('acc-sleeve').value = currentUser.measurements.sleeve || '';
+            } else {
+                if (loginView) loginView.classList.remove('hidden');
+                if (profileView) profileView.classList.add('hidden');
+                if (navUserName) navUserName.textContent = 'الحساب';
+                if (dropName) dropName.textContent = '';
+                if (dropEmail) dropEmail.textContent = '';
+            }
+        }
+
+        function handleEmailEnglishOnly(inputEl) {
+            const warningEl = document.getElementById('accEmailWarning');
+            if (!inputEl) return;
+
+            const hasArabic = /[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF]/.test(inputEl.value);
+            if (hasArabic) {
+                inputEl.value = inputEl.value.replace(/[^a-zA-Z0-9@._+-]/g, '');
+                if (warningEl) warningEl.classList.remove('hidden');
+                showToast('يُسمح بكتابة البريد الإلكتروني باللغة الإنجليزية فقط — يرجى تبديل لوحة المفاتيح إلى الإنجليزية', 'info');
+            } else if (warningEl) {
+                warningEl.classList.add('hidden');
+            }
+        }
+
+        function toggleLoginPasswordVisibility() {
+            const pwdInput = document.getElementById('login-password');
+            const pwdIcon = document.getElementById('login-password-icon');
+            if (!pwdInput) return;
+
+            const isPassword = pwdInput.getAttribute('type') === 'password';
+            pwdInput.setAttribute('type', isPassword ? 'text' : 'password');
+            if (pwdIcon) {
+                pwdIcon.classList.toggle('fa-eye', !isPassword);
+                pwdIcon.classList.toggle('fa-eye-slash', isPassword);
+            }
+        }
+
+        function persistAccountSession() {
+            try {
+                localStorage.setItem('dya_customer_session', JSON.stringify({
+                    currentUser,
+                    customerOrders
+                }));
+            } catch (err) {
+                // تجاهل أخطاء التخزين المحلي في المتصفحات المقيدة
+            }
+        }
+
+        function restoreAccountSession() {
+            try {
+                const raw = localStorage.getItem('dya_customer_session');
+                if (!raw) return;
+                const parsed = JSON.parse(raw);
+                if (parsed && parsed.currentUser && parsed.currentUser.loggedIn) {
+                    currentUser = {
+                        loggedIn: true,
+                        name: parsed.currentUser.name || '',
+                        email: parsed.currentUser.email || '',
+                        phone: parsed.currentUser.phone || '',
+                        password: parsed.currentUser.password || '',
+                        measurements: {
+                            length: parsed.currentUser.measurements?.length || '',
+                            width: parsed.currentUser.measurements?.width || '',
+                            sleeve: parsed.currentUser.measurements?.sleeve || ''
+                        }
+                    };
+                }
+                if (parsed && Array.isArray(parsed.customerOrders)) {
+                    customerOrders = parsed.customerOrders;
+                }
+            } catch (err) {
+                // تجاهل أخطاء قراءة التخزين المحلي
+            }
+        }
+
+        function deriveNameFromEmail(emailStr) {
+            const localPart = (emailStr || '').split('@')[0] || 'عضوة DYA';
+            const cleaned = localPart.replace(/[._-]+/g, ' ').trim();
+            return cleaned || 'عضوة DYA';
+        }
+
+        function handleCustomerLogin(event) {
+            if (event) event.preventDefault();
+
+            const nameInput = document.getElementById('login-name');
+            const emailInput = document.getElementById('accContactInput');
+            const phoneInput = document.getElementById('register-phone');
+            const passwordInput = document.getElementById('login-password');
+            const warningEl = document.getElementById('accEmailWarning');
+
+            if (emailInput) handleEmailEnglishOnly(emailInput);
+
+            const contact = emailInput ? emailInput.value.trim() : '';
+            const password = passwordInput ? passwordInput.value : '';
+            const rawName = nameInput ? nameInput.value.trim() : '';
+            const phone = phoneInput ? phoneInput.value.trim() : '';
+
+            if (!isSecurityVerified) {
+                showToast('يرجى إتمام تحقق الأمان أولاً', 'info');
+                return;
+            }
+
+            if (authMode === 'register' && !rawName) {
+                showToast('يرجى إدخال الاسم الكامل لإنشاء الحساب', 'info');
+                return;
+            }
+
+            if (!contact || !password) {
+                showToast('يرجى إدخال البريد الإلكتروني وكلمة المرور', 'info');
+                return;
+            }
+
+            const englishEmailPattern = /^[a-zA-Z0-9._+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+            if (!englishEmailPattern.test(contact)) {
+                if (warningEl) warningEl.classList.remove('hidden');
+                showToast('يرجى إدخال بريد إلكتروني صحيح باللغة الإنجليزية (مثال: name@example.com)', 'info');
+                return;
+            }
+
+            if (warningEl) warningEl.classList.add('hidden');
+
+            const displayName = rawName || deriveNameFromEmail(contact);
+
+            currentUser = {
+                loggedIn: true,
+                name: displayName,
+                email: contact,
+                phone,
+                password,
+                measurements: currentUser.measurements || { length: '', width: '', sleeve: '' }
+            };
+
+            persistAccountSession();
+            syncAccountUI();
+            switchAccountTab('profile');
+            renderCustomerOrders();
+            showToast(authMode === 'register' ? `تم إنشاء حسابكِ بنجاح يا ${displayName}!` : `تم تسجيل دخولكِ بنجاح يا ${displayName}!`);
+        }
+
+        function logoutUser() {
+            closeAccountDropdown();
+            currentUser = {
+                loggedIn: false,
+                name: '',
+                email: '',
+                phone: '',
+                password: '',
+                measurements: { length: '', width: '', sleeve: '' }
+            };
+            try {
+                localStorage.removeItem('dya_customer_session');
+            } catch (err) {
+                // تجاهل أخطاء التخزين المحلي
+            }
+            const form = document.getElementById('accLoginForm');
+            if (form) form.reset();
+            const warningEl = document.getElementById('accEmailWarning');
+            if (warningEl) warningEl.classList.add('hidden');
+            isSecurityVerified = true;
+            setAuthMode('login');
+            syncAccountUI();
+            showToast('تم تسجيل الخروج من الحساب', 'info');
+        }
+
+        function saveCurrentMeasurements() {
+            if (!currentUser.loggedIn) {
+                openAuthPortal('login');
+                showToast('يرجى تسجيل الدخول أولاً لحفظ مقاساتك', 'info');
+                return;
+            }
+            const lengthVal = document.getElementById('custom-length').value.trim();
+            const widthVal = document.getElementById('custom-width').value.trim();
+            const sleeveVal = document.getElementById('custom-sleeve-len').value.trim();
+
+            if (!lengthVal || !widthVal || !sleeveVal) {
+                showToast('يرجى إدخال الطول والعرض وطول الكم قبل الحفظ', 'info');
+                return;
+            }
+
+            currentUser.measurements = {
+                length: lengthVal,
+                width: widthVal,
+                sleeve: sleeveVal
+            };
+            persistAccountSession();
+            syncAccountUI();
+            showToast('تم حفظ مقاساتك الإلكترونية في حسابك بنجاح!');
+        }
+
+        function loadSavedMeasurements() {
+            if (!currentUser.loggedIn) {
+                openAuthPortal('login');
+                showToast('سجلي دخولكِ أولاً لاسترجاع مقاساتكِ', 'info');
+                return;
+            }
+            if (!currentUser.measurements.length && !currentUser.measurements.width && !currentUser.measurements.sleeve) {
+                showToast('لا توجد مقاسات محفوظة في حسابكِ بعد؛ أضيفيها في ملفكِ أو الاستوديو', 'info');
+                return;
+            }
+            if (currentUser.measurements.length) document.getElementById('custom-length').value = currentUser.measurements.length;
+            if (currentUser.measurements.width) document.getElementById('custom-width').value = currentUser.measurements.width;
+            if (currentUser.measurements.sleeve) document.getElementById('custom-sleeve-len').value = currentUser.measurements.sleeve;
+            showToast('تم تعبئة مقاساتكِ المحفوظة تلقائياً!');
+        }
+
+        function updateProfileMeasurements() {
+            if (!currentUser.loggedIn) {
+                openAuthPortal('login');
+                showToast('يرجى تسجيل الدخول أولاً', 'info');
+                return;
+            }
+            const lengthVal = document.getElementById('acc-length').value.trim();
+            const widthVal = document.getElementById('acc-width').value.trim();
+            const sleeveVal = document.getElementById('acc-sleeve').value.trim();
+
+            currentUser.measurements = {
+                length: lengthVal,
+                width: widthVal,
+                sleeve: sleeveVal
+            };
+            if (lengthVal) document.getElementById('custom-length').value = lengthVal;
+            if (widthVal) document.getElementById('custom-width').value = widthVal;
+            if (sleeveVal) document.getElementById('custom-sleeve-len').value = sleeveVal;
+            persistAccountSession();
+            showToast('تم حفظ وتحديث مقاساتكِ في حسابكِ');
+        }
+
+        // =================================================================
+        // أدوات النوافذ والإشعارات والتهيئة
+        // =================================================================
+        function openModal(id) {
+            document.getElementById(id).classList.remove('hidden');
+        }
+
+        function closeModal(id) {
+            document.getElementById(id).classList.add('hidden');
+        }
+
+        function toggleMobileMenu() {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        }
+
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            if (!container) return;
+            const toast = document.createElement('div');
+            const bgClass = type === 'info' ? 'bg-charcoal border-gold/50 text-cream-50' : 'bg-burgundy border-gold/40 text-white';
+            toast.className = `pointer-events-auto px-4 py-3 rounded-2xl border shadow-xl text-xs sm:text-sm font-bold flex items-center gap-2 ${bgClass}`;
+            toast.innerHTML = `
+                <i class="fa-solid ${type === 'info' ? 'fa-circle-info text-gold' : 'fa-circle-check text-gold'}"></i>
+                <span>${message}</span>
+            `;
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'transition-opacity', 'duration-300');
+                setTimeout(() => toast.remove(), 300);
+            }, 2800);
+        }
+
+        function copyPromoCode(code) {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(code).catch(() => {});
+            }
+            const input = document.getElementById('promo-code-input');
+            if (input) input.value = code;
+            showToast(`تم نسخ الكود (${code})!`);
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            document.addEventListener('click', (e) => {
+                const wrapper = document.getElementById('account-dropdown-wrapper');
+                if (wrapper && !wrapper.contains(e.target)) {
+                    closeAccountDropdown();
+                }
+            });
+
+            restoreAccountSession();
+            setAuthMode('login');
+            renderReadyProducts();
+            updateStudioPreview();
+            syncAccountUI();
+            renderCustomerOrders();
+            updateCartUI();
+
+            const recipientInput = document.getElementById('gift-recipient-name');
+            const messageInput = document.getElementById('gift-card-message');
+            const recipientPreview = document.getElementById('live-gift-preview');
+            const messagePreview = document.getElementById('live-gift-msg-preview');
+
+            if (recipientInput && recipientPreview) {
+                recipientInput.addEventListener('input', () => {
+                    const val = recipientInput.value.trim();
+                    recipientPreview.textContent = val ? `إهداء خاص إلى: ${val}` : '"صُنع بكل حب خصيصاً لكِ"';
+                });
+            }
+
+            if (messageInput && messagePreview) {
+                messageInput.addEventListener('input', () => {
+                    const val = messageInput.value.trim();
+                    messagePreview.textContent = val || 'بطاقة إهداء معطرة بلمسة DYA';
+                });
+            }
+        });
+    </script>
+</body>
+</html>
